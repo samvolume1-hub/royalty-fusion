@@ -2,22 +2,43 @@
 import { useEffect, useState } from "react";
 import type { PortfolioProject } from "@/lib/default-projects";
 type EditableProject = PortfolioProject & { is_active: boolean };
+type PortfolioLayout = "grid" | "list" | "compact";
 export default function AdminDashboard() {
   const [projects, setProjects] = useState<EditableProject[]>([]);
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState("");
+  const [layout, setLayout] = useState<PortfolioLayout>("grid");
+  const [savingLayout, setSavingLayout] = useState(false);
   const [form, setForm] = useState({ name: "", description: "", url: "", category: "Platform" });
   async function refresh() {
     setLoading(true);
     try {
-      const response = await fetch("/api/admin/projects", { cache: "no-store" });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || "Could not load projects.");
+      const [projectsResponse, settingsResponse] = await Promise.all([
+        fetch("/api/admin/projects", { cache: "no-store" }),
+        fetch("/api/admin/settings", { cache: "no-store" })
+      ]);
+      const data = await projectsResponse.json();
+      const settings = await settingsResponse.json();
+      if (!projectsResponse.ok) throw new Error(data.error || "Could not load projects.");
+      if (!settingsResponse.ok) throw new Error(settings.error || "Could not load portfolio settings.");
       setProjects(data.projects);
-    } catch (error) { setMessage(error instanceof Error ? error.message : "Could not load projects."); }
+      setLayout(settings.layout);
+    } catch (error) { setMessage(error instanceof Error ? error.message : "Could not load your portfolio."); }
     finally { setLoading(false); }
   }
   useEffect(() => { void refresh(); }, []);
+  async function saveLayout(nextLayout: PortfolioLayout) {
+    setLayout(nextLayout); setSavingLayout(true); setMessage("");
+    try {
+      const response = await fetch("/api/admin/settings", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ layout: nextLayout }) });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Could not save layout.");
+      setMessage("Portfolio presentation updated for every visitor.");
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Could not save layout.");
+      await refresh();
+    } finally { setSavingLayout(false); }
+  }
   async function addProject(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault(); setMessage("");
     const response = await fetch("/api/admin/projects", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(form) });
@@ -56,6 +77,10 @@ export default function AdminDashboard() {
   }
   return <section className="admin-content">
     <div className="admin-section-head"><div><p className="eyebrow">YOUR PLATFORMS</p><h2>Manage the collection</h2></div><span className="count-pill">{projects.length} cards</span></div>
+    <div className="layout-settings">
+      <div><p className="eyebrow">PUBLIC PRESENTATION</p><strong>Choose your portfolio layout</strong><p className="muted">This changes the way every visitor sees your platform cards.</p></div>
+      <label>Display style<select value={layout} disabled={savingLayout} onChange={(event) => void saveLayout(event.target.value as PortfolioLayout)}><option value="grid">Royal grid</option><option value="list">Editorial list</option><option value="compact">Compact tiles</option></select></label>
+    </div>
     {message && <p className="status-message" role="status">{message}</p>}
     {loading ? <p className="muted">Loading your portfolio…</p> : <div className="manage-list">{projects.map((project, index) => <article className="manage-card" key={project.id}>
       <div className="manage-card-head"><span className="order-number">0{index + 1}</span><strong>{project.name}</strong><div className="move-controls"><button type="button" onClick={() => void moveProject(index, -1)} disabled={index === 0} aria-label="Move up">↑</button><button type="button" onClick={() => void moveProject(index, 1)} disabled={index === projects.length - 1} aria-label="Move down">↓</button></div></div>
