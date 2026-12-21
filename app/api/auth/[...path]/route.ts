@@ -1,3 +1,7 @@
-import { auth } from "@/lib/auth/server";
+import { getAuth } from "@/lib/auth/server";
 
-export const { GET, POST, PUT, PATCH, DELETE } = auth.handler();
+export async function GET(request: Request) { return getAuth().handler().GET(request); }
+export async function POST(request: Request) { return getAuth().handler().POST(request); }
+export async function PUT(request: Request) { return getAuth().handler().PUT(request); }
+export async function PATCH(request: Request) { return getAuth().handler().PATCH(request); }
+export async function DELETE(request: Request) { return getAuth().handler().DELETE(request); }
