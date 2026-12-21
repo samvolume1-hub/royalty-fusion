@@ -6,5 +6,5 @@ export const defaultProjects: PortfolioProject[] = [
   { id: "royalty-music-hub", slug: "royalty-music-hub", name: "ROYALTY MUSIC HUB", description: "Music, artists and community.", url: "https://royalty-music-hub-spotlight-preview.onrender.com", category: "Music & Culture", sort_order: 0 },
   { id: "tizibane-social-media-app", slug: "tizibane-social-media-app", name: "TIZIBANE SOCIAL MEDIA APP", description: "Social networking and digital connections.", url: "https://tizibane-africa-next.onrender.com", category: "Social", sort_order: 1 },
   { id: "visitme-app", slug: "visitme-app", name: "VISITME APP", description: "Profiles, people and connections.", url: "https://visitme-7sy3.onrender.com", category: "People & Profiles", sort_order: 2 },
-  { id: "tizibane-business-world", slug: "tizibane-business-world", name: "TIZIBANE BUSINESS WORLD", description: "A World of Business Possibilities.", url: "https://www.tizibane.com/#", category: "Business", sort_order: 3 }
+  { id: "tizibane-business-connect", slug: "tizibane-business-world", name: "TIZIBANE BUSINESS CONNECT", description: "A World of Business Possibilities.", url: "https://www.tizibane.com/#", category: "Business", sort_order: 3 }
 ];
