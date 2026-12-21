@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getSql } from "@/lib/db";
 import { defaultProjects, type PortfolioProject } from "@/lib/default-projects";
+import PlatformCarousel from "@/app/components/platform-carousel";
 export const dynamic = "force-dynamic";
 type PortfolioLayout = "grid" | "list" | "compact";
 async function loadProjects(): Promise<PortfolioProject[]> {
@@ -56,6 +57,7 @@ export default async function Home() {
         <div className="card-topline"><span>0{index + 1}</span><span>{project.category}</span></div>
         <div className="card-emblem" aria-hidden="true">{["♫", "◉", "⌂", "✦"][index % 4]}</div>
         <h3>{project.name}</h3><p>{project.description}</p>
+        <PlatformCarousel slug={project.slug} url={project.url} name={project.name} />
         <a className="launch-link" href={project.url} target="_blank" rel="noreferrer">EXPLORE PLATFORM <span aria-hidden="true">↗</span></a>
       </article>)}</div>
     </section>
