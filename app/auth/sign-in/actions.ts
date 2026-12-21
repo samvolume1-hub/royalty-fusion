@@ -1,8 +1,8 @@
 "use server";
-import { auth } from "@/lib/auth/server";
+import { getAuth } from "@/lib/auth/server";
 import { redirect } from "next/navigation";
 export async function signInWithEmail(_previous: { error: string } | null, formData: FormData) {
-  const { error } = await auth.signIn.email({
+  const { error } = await getAuth().signIn.email({
     email: String(formData.get("email") ?? ""),
     password: String(formData.get("password") ?? "")
   });
