@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getSql } from "@/lib/db";
 import { defaultProjects, type PortfolioProject } from "@/lib/default-projects";
 export const dynamic = "force-dynamic";
+type PortfolioLayout = "grid" | "list" | "compact";
 async function loadProjects(): Promise<PortfolioProject[]> {
   if (!process.env.DATABASE_URL) return defaultProjects;
   try {
@@ -11,6 +12,18 @@ async function loadProjects(): Promise<PortfolioProject[]> {
   } catch (error) {
     console.error("Fusion database is not ready yet:", error);
     return defaultProjects;
+  }
+}
+async function loadLayout(): Promise<PortfolioLayout> {
+  if (!process.env.DATABASE_URL) return "grid";
+  try {
+    const sql = getSql();
+    const rows = await sql`SELECT layout FROM portfolio_settings WHERE id = 1 LIMIT 1`;
+    const layout = rows[0]?.layout;
+    return layout === "list" || layout === "compact" ? layout : "grid";
+  } catch (error) {
+    console.error("Fusion portfolio settings are not ready yet:", error);
+    return "grid";
   }
 }
 function FusionMark() {
@@ -24,7 +37,7 @@ function FusionMark() {
   </svg>;
 }
 export default async function Home() {
-  const projects = await loadProjects();
+  const [projects, layout] = await Promise.all([loadProjects(), loadLayout()]);
   return <main className="site-shell">
     <div className="watermark" aria-hidden="true"><FusionMark /></div>
     <header className="topbar">
@@ -39,7 +52,7 @@ export default async function Home() {
     </section>
     <section className="portfolio" aria-labelledby="portfolio-heading">
       <div className="section-heading"><div><p className="eyebrow">THE ROYAL COLLECTION</p><h2 id="portfolio-heading">Four worlds. One vision.</h2></div><p className="section-note">Choose a platform and step inside.</p></div>
-      <div className="project-grid">{projects.map((project, index) => <article className="project-card" key={project.id}>
+      <div className={`project-grid layout-${layout}`}>{projects.map((project, index) => <article className="project-card" key={project.id}>
         <div className="card-topline"><span>0{index + 1}</span><span>{project.category}</span></div>
         <div className="card-emblem" aria-hidden="true">{["♫", "◉", "⌂", "✦"][index % 4]}</div>
         <h3>{project.name}</h3><p>{project.description}</p>
