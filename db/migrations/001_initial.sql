@@ -18,6 +18,6 @@ VALUES
  ('royalty-music-hub', 'ROYALTY MUSIC HUB', 'Music, artists and community.', 'https://royalty-music-hub-spotlight-preview.onrender.com', 'Music & Culture', 0),
  ('tizibane-social-media-app', 'TIZIBANE SOCIAL MEDIA APP', 'Social networking and digital connections.', 'https://tizibane-africa-next.onrender.com', 'Social', 1),
  ('visitme-app', 'VISITME APP', 'Profiles, people and connections.', 'https://visitme-7sy3.onrender.com', 'People & Profiles', 2),
- ('tizibane-business-world', 'TIZIBANE BUSINESS WORLD', 'A World of Business Possibilities.', 'https://www.tizibane.com/#', 'Business', 3)
+ ('tizibane-business-world', 'TIZIBANE BUSINESS CONNECT', 'A World of Business Possibilities.', 'https://www.tizibane.com/#', 'Business', 3)
 ON CONFLICT (slug) DO NOTHING;
 CREATE INDEX IF NOT EXISTS portfolio_projects_visible_order_idx ON portfolio_projects (is_active, sort_order);
