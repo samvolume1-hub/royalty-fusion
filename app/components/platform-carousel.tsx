@@ -29,9 +29,9 @@ const carouselSets: Record<string, CarouselSet> = {
   },
   "tizibane-business-world": {
     slides: [
-      { src: "https://www.tizibane.com/assets/backgrounds/16-1-victoria-falls-zambia.webp", alt: "Victoria Falls in Zambia", eyebrow: "AFRICAN OPPORTUNITY", title: "Think beyond borders." },
-      { src: "https://www.tizibane.com/assets/backgrounds/03-2-zanzibar-tanzania.webp", alt: "Zanzibar coastline", eyebrow: "BUSINESS & CONNECTIONS", title: "Connect new possibilities." },
-      { src: "https://www.tizibane.com/assets/backgrounds/07-5-cape-town-south-africa.webp", alt: "Cape Town, South Africa", eyebrow: "A WORLD OF POSSIBILITIES", title: "Take your next step." }
+      { src: "https://tizibane-africa-new.onrender.com/assets/backgrounds/16-1-victoria-falls-zambia.webp", alt: "Victoria Falls in Zambia", eyebrow: "AFRICAN OPPORTUNITY", title: "Think beyond borders." },
+      { src: "https://tizibane-africa-new.onrender.com/assets/backgrounds/03-2-zanzibar-tanzania.webp", alt: "Zanzibar coastline", eyebrow: "BUSINESS & CONNECTIONS", title: "Connect new possibilities." },
+      { src: "https://tizibane-africa-new.onrender.com/assets/backgrounds/07-5-cape-town-south-africa.webp", alt: "Cape Town, South Africa", eyebrow: "A WORLD OF POSSIBILITIES", title: "Take your next step." }
     ]
   }
 };
