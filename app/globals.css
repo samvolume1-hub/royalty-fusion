@@ -151,3 +151,69 @@
    Contain prevents both distortion and unwanted cropping, including logos. */
 .platform-carousel .carousel-image-link{display:flex;align-items:center;justify-content:center;overflow:hidden;background:#f3eadf}
 .platform-carousel .carousel-image{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain!important;object-position:center center;flex:0 0 auto}
+
+
+/* Royal Collection signature cards: distinctive jewel tones, tight carousel framing. */
+.project-grid{align-items:stretch;gap:18px}
+.project-card{
+  --card-tone:#25182d;--card-accent:#e4bd79;--card-soft:#f8ead0;
+  position:relative;min-width:0;overflow:hidden;gap:0;padding:13px 13px 15px;
+  border:1px solid color-mix(in srgb,var(--card-accent) 55%,transparent);
+  border-radius:13px;background:linear-gradient(155deg,color-mix(in srgb,var(--card-tone) 95%,white 5%),var(--card-tone) 72%);
+  box-shadow:0 15px 34px rgba(36,24,15,.16),inset 0 1px 0 rgba(255,255,255,.13);
+  transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease;
+}
+.project-card:hover{transform:translateY(-6px);border-color:var(--card-accent);box-shadow:0 22px 42px rgba(36,24,15,.22),0 0 0 1px color-mix(in srgb,var(--card-accent) 20%,transparent)}
+.project-card:focus-visible{outline:3px solid var(--card-accent);outline-offset:4px}
+.project-card[data-platform="royalty-music-hub"]{--card-tone:#2a1933;--card-accent:#e7bd70;--card-soft:#fff0d2}
+.project-card[data-platform="tizibane-social-media-app"]{--card-tone:#123d35;--card-accent:#a9d7b9;--card-soft:#e2f4e7}
+.project-card[data-platform="visitme-app"]{--card-tone:#172f52;--card-accent:#9bc9f4;--card-soft:#e3f1ff}
+.project-card[data-platform="tizibane-business-world"]{--card-tone:#482b20;--card-accent:#e9b47a;--card-soft:#ffead3}
+.project-card .card-topline{padding:2px 2px 10px;color:color-mix(in srgb,var(--card-soft) 72%,transparent);font-size:8px;font-weight:700;letter-spacing:.16em}
+.project-card .platform-carousel{position:relative;width:calc(100% + 26px);margin:0 -13px 15px;border:0;border-radius:0;box-shadow:none;background:var(--card-tone)}
+.project-card .carousel-image-link{height:clamp(145px,17vw,215px);border-radius:0;background:var(--card-tone)}
+.project-card .carousel-image{object-fit:contain!important}
+.project-card .carousel-brand-mark{
+  position:absolute;z-index:2;top:11px;right:11px;display:grid;place-items:center;
+  width:clamp(38px,4vw,52px);height:clamp(38px,4vw,52px);padding:5px;
+  border:1px solid color-mix(in srgb,var(--card-accent) 72%,transparent);border-radius:14px;
+  background:rgba(255,250,241,.92);box-shadow:0 5px 16px rgba(0,0,0,.2);pointer-events:none;
+}
+.project-card .carousel-brand-mark>img{display:block;width:100%;height:100%;object-fit:contain;border-radius:9px}
+.project-card .carousel-brand-mark .brand-emblem-art{width:100%;height:100%;filter:none}
+.project-card .carousel-controls{min-height:42px;padding:7px 10px;background:var(--card-tone)}
+.project-card .carousel-arrows button{border-color:color-mix(in srgb,var(--card-accent) 55%,transparent);color:var(--card-soft);background:rgba(255,255,255,.07)}
+.project-card .carousel-arrows button:hover{color:var(--card-tone);background:var(--card-accent)}
+.project-card .project-card-copy{min-height:84px;padding:0 3px 12px}
+.project-card h3{margin:0 0 7px;color:var(--card-soft);font-size:clamp(13px,1.15vw,16px);font-weight:900;line-height:1.25;letter-spacing:.025em}
+.project-card p{margin:0;color:color-mix(in srgb,var(--card-soft) 78%,transparent);font-size:11px;line-height:1.6}
+.project-card .launch-link{margin-top:auto;padding:12px 3px 0;border-top:1px solid color-mix(in srgb,var(--card-accent) 28%,transparent);color:var(--card-accent);font-size:8px;letter-spacing:.16em}
+.project-card .launch-link span{font-size:16px}
+.layout-compact .project-card .carousel-image-link{height:clamp(120px,14vw,180px)}
+.layout-compact .project-card .project-card-copy{min-height:76px}
+.layout-list .project-card{display:flex;padding:13px;gap:0}
+.layout-list .project-card .card-topline{margin:0}
+.layout-list .project-card .platform-carousel{width:100%;margin:0 0 12px;border-radius:7px;overflow:hidden}
+.layout-list .project-card .carousel-image-link{height:clamp(180px,25vw,300px);border-radius:7px}
+.layout-list .project-card .project-card-copy{min-height:0;padding:0 3px 12px}
+@media(max-width:850px){
+ .project-grid{gap:13px}
+ .project-card .carousel-image-link{height:clamp(145px,27vw,205px)}
+ .project-card .project-card-copy{min-height:88px}
+}
+@media(max-width:560px){
+ .project-card{padding:10px 10px 12px;border-radius:11px}
+ .project-card .card-topline{padding:2px 2px 8px;font-size:7px}
+ .project-card .platform-carousel{width:calc(100% + 20px);margin:0 -10px 12px}
+ .project-card .carousel-image-link{height:clamp(126px,35vw,170px)}
+ .project-card .carousel-brand-mark{top:8px;right:8px;width:37px;height:37px;padding:4px;border-radius:11px}
+ .project-card .carousel-controls{min-height:38px}
+ .project-card .carousel-arrows button{width:34px;height:34px;min-width:34px;min-height:34px}
+ .project-card .project-card-copy{min-height:94px;padding:0 2px 10px}
+ .project-card h3{font-size:12px}
+ .project-card p{font-size:10px}
+ .project-card .launch-link{font-size:7px}
+ .layout-compact .project-card .carousel-image-link{height:clamp(126px,35vw,170px)}
+ .layout-list .project-card .carousel-image-link{height:clamp(160px,48vw,240px)}
+}
+@media(prefers-reduced-motion:reduce){.project-card{transition:none}}
