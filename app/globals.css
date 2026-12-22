@@ -471,3 +471,43 @@ html,body{background:#fff8ed;color:#2b1b10}
   .hero{margin:43px auto 46px}
   .portfolio{margin-bottom:48px}
 }
+
+
+/* Share panel refinement: warm, spacious and unmistakably platform-led. */
+.fusion-share{width:min(100%,560px);gap:13px}
+.fusion-share-trigger{gap:12px;min-height:49px;padding:0 23px;border-radius:999px;color:#4a2d08;background:linear-gradient(120deg,#ffe36a 0%,#f6c52f 48%,#e8a900 100%);border:1px solid #d49a00;box-shadow:0 9px 24px rgba(173,117,12,.2);font-size:10px;letter-spacing:.14em}
+.fusion-share-trigger:hover{filter:brightness(1.035);box-shadow:0 13px 29px rgba(173,117,12,.25)}
+.fusion-share-trigger svg{width:18px;height:18px}
+.fusion-share-chevron{font-size:18px;line-height:1;margin-left:2px}
+.fusion-share-menu{display:block;width:min(100%,520px);max-width:calc(100vw - 32px);padding:20px;border:1px solid rgba(194,143,40,.34);border-radius:18px;background:linear-gradient(145deg,#fffdf7,#fff4df);box-shadow:0 20px 48px rgba(77,48,13,.17);animation:sharePanelIn .2s ease-out}
+.fusion-share-heading{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:17px}
+.fusion-share-kicker{color:#bd861b;font-size:8px;font-weight:900;letter-spacing:.25em;margin-bottom:7px}
+.fusion-share-heading strong{color:#35210d;font:700 20px Georgia,serif}
+.fusion-share-heading p{margin:7px 0 0;color:#866b4a;font-size:11px}
+.fusion-share-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.fusion-share-option{display:flex;align-items:center;gap:9px;min-width:0;min-height:54px;padding:8px 10px;border:1px solid rgba(180,132,49,.2);border-radius:11px;color:#5d4322;background:rgba(255,255,255,.78);font-size:11px;font-weight:700;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+.fusion-share-option:hover{transform:translateY(-2px);border-color:rgba(195,142,29,.6);box-shadow:0 7px 16px rgba(94,64,22,.1)}
+.fusion-share-icon{display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;border-radius:10px;color:white;background:#b98522;font-size:17px;font-weight:900}
+.fusion-share-option.fb .fusion-share-icon{background:#1877f2}
+.fusion-share-option.wa .fusion-share-icon{background:#20bd66}
+.fusion-share-option.x .fusion-share-icon{background:#171717}
+.fusion-share-option.tg .fusion-share-icon{background:#229ed9}
+.fusion-share-option.in .fusion-share-icon{background:#0a66c2;font-size:13px}
+.fusion-share-option.mail .fusion-share-icon{background:#9c7650}
+.fusion-share-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:15px;padding-top:14px;border-top:1px solid rgba(180,132,49,.2)}
+.fusion-share-bottom button{min-height:39px;padding:0 13px;border-radius:8px;font-size:9px;font-weight:900;letter-spacing:.08em;cursor:pointer}
+.fusion-copy-link{border:1px solid #d7a832;color:#62400d;background:#fff1bf}
+.fusion-device-share{border:0;color:#926b2a;background:transparent}
+.fusion-share-status{display:block;margin-top:11px;text-align:center;color:#805322;font-size:10px;font-weight:700}
+.fusion-share-option:focus-visible,.fusion-share-bottom button:focus-visible{outline:3px solid #e4b52e;outline-offset:3px}
+@keyframes sharePanelIn{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:560px){
+ .fusion-share-menu{padding:15px;border-radius:15px}
+ .fusion-share-heading strong{font-size:18px}
+ .fusion-share-grid{gap:7px}
+ .fusion-share-option{flex-direction:column;justify-content:center;gap:5px;min-height:70px;padding:8px 4px;font-size:10px}
+ .fusion-share-icon{width:34px;height:34px;flex-basis:34px}
+ .fusion-share-bottom{flex-direction:column;align-items:stretch}
+ .fusion-share-bottom button{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.fusion-share-menu,.fusion-share-option{animation:none;transition:none}}
