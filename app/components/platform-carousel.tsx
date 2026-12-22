@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 type Slide = { src: string; alt: string; title: string; eyebrow: string };
 type CarouselSet = { slides: Slide[] };
@@ -50,7 +50,7 @@ const nextRotationDelay = () => MIN_ROTATION_MS + Math.random() * (MAX_ROTATION_
 export default function PlatformCarousel({ slug, url, name, images = [] }: { slug: string; url: string; name: string; images?: Slide[] }) {
   const defaults = carouselSets[slug];
   const slides = images.length ? images : defaults?.slides ?? [];
-  const set = slides.length ? { slides } : undefined;
+  const set = useMemo(() => slides.length ? { slides } : undefined, [slides]);
   const [active, setActive] = useState(0);
   const [inView, setInView] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);
@@ -114,7 +114,7 @@ export default function PlatformCarousel({ slug, url, name, images = [] }: { slu
   return (
     <div className="platform-carousel" data-carousel-slug={slug} aria-label={`${name} image carousel`}>
       <a className="carousel-image-link" href={url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${name}: ${slide.title}`}>
-        <img key={slide.src} className="carousel-image" src={slide.src} alt={slide.alt} loading="lazy" decoding="async" />
+        <img key={slide.src} className={`carousel-image carousel-image-${slug}`} src={slide.src} alt={slide.alt} loading="lazy" decoding="async" />
         <span className="carousel-shade" />
         <span className="carousel-copy">
           <span className="carousel-eyebrow">{slide.eyebrow}</span>
@@ -123,7 +123,7 @@ export default function PlatformCarousel({ slug, url, name, images = [] }: { slu
         </span>
       </a>
       <div className="carousel-controls">
-        <span className="carousel-count"><b>0{active + 1}</b> / 03</span>
+        <span className="carousel-count"><b>{String(active + 1).padStart(2, "0")}</b> / {String(set.slides.length).padStart(2, "0")}</span>
         <span className="carousel-progress" aria-hidden="true"><i style={{ width: `${((active + 1) / set.slides.length) * 100}%` }} /></span>
         <div className="carousel-arrows">
           <button type="button" onClick={() => move(-1)} aria-label={`Previous ${name} image`}>‹</button>
