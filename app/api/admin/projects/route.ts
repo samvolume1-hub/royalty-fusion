@@ -13,7 +13,7 @@ export async function GET() {
   try {
     const sql = getSql();
     const projects = await sql`
-      SELECT id, slug, name, description, url, category, sort_order, is_active, logo_url, carousel_images
+      SELECT id, slug, name, description, url, category, sort_order, is_active, card_theme, logo_url, carousel_images
       FROM portfolio_projects
       ORDER BY sort_order ASC, created_at ASC
     `;
@@ -39,13 +39,30 @@ export async function POST(request: NextRequest) {
     new URL(url);
     const sql = getSql();
     const rows = await sql`
-      INSERT INTO portfolio_projects (slug, name, description, url, category, sort_order, is_active)
-      VALUES (
+      WITH allocation_lock AS MATERIALIZED (
+        SELECT pg_advisory_xact_lock(73120418)
+      ),
+      palette(theme, priority) AS (VALUES
+        ('royal-plum', 1), ('forest-green', 2), ('midnight-blue', 3), ('warm-bronze', 4),
+        ('ocean-teal', 5), ('royal-indigo', 6), ('burgundy', 7), ('slate-silver', 8),
+        ('emerald', 9), ('copper', 10), ('deep-ocean', 11), ('aubergine', 12)
+      ),
+      ranked AS (
+        SELECT palette.theme, palette.priority, COUNT(project.id)::int AS assigned_count
+        FROM palette
+        LEFT JOIN portfolio_projects project ON project.card_theme = palette.theme
+        GROUP BY palette.theme, palette.priority
+      ),
+      chosen AS (
+        SELECT theme FROM ranked ORDER BY assigned_count ASC, priority ASC LIMIT 1
+      )
+      INSERT INTO portfolio_projects (slug, name, description, url, category, sort_order, is_active, card_theme)
+      SELECT
         lower(regexp_replace(trim(${name}), '[^a-zA-Z0-9]+', '-', 'g')) || '-' || substr(gen_random_uuid()::text, 1, 8),
         ${name}, ${description}, ${url}, ${category},
-        COALESCE((SELECT MAX(sort_order) + 1 FROM portfolio_projects), 0), true
-      )
-      RETURNING id, slug, name, description, url, category, sort_order, is_active, logo_url, carousel_images
+        COALESCE((SELECT MAX(sort_order) + 1 FROM portfolio_projects), 0), true, chosen.theme
+      FROM allocation_lock CROSS JOIN chosen
+      RETURNING id, slug, name, description, url, category, sort_order, is_active, card_theme, logo_url, carousel_images
     `;
     return NextResponse.json({ project: rows[0] }, { status: 201 });
   } catch (error) {
@@ -66,6 +83,8 @@ export async function PATCH(request: NextRequest) {
   const isActive = Boolean(body.is_active);
   const logoUrl = body.logo_url == null ? null : String(body.logo_url);
   const carouselImages = Array.isArray(body.carousel_images) ? body.carousel_images : [];
+  const allowedThemes = ["royal-plum", "forest-green", "midnight-blue", "warm-bronze", "ocean-teal", "royal-indigo", "burgundy", "slate-silver", "emerald", "copper", "deep-ocean", "aubergine"];
+  const cardTheme = allowedThemes.includes(String(body.card_theme ?? "")) ? String(body.card_theme) : null;
   if ((logoUrl && logoUrl.length > 1_000_000) || carouselImages.length > 8 || carouselImages.some((image: unknown) => typeof image !== 'object' || image === null || typeof (image as {src?: unknown}).src !== 'string' || ((image as {src: string}).src.length > 1_000_000))) {
     return NextResponse.json({ error: "Logo/image uploads exceed the supported limits (1 MB each, up to 8 carousel images)." }, { status: 413 });
   }
