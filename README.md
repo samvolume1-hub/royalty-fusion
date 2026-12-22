@@ -1,2 +1,41 @@
-# royalty-fusion
-The official Royalty portfolio gateway — bringing four independent digital platforms together under one Royalty umbrella.
+# Royalty Fusion
+
+**One Royalty. Four Powerful Platforms. Endless Possibilities.**
+
+Royalty Fusion is the official portfolio gateway for four independent digital platforms. It is their shared home, not their replacement.
+
+## Portfolio destinations
+- **Royalty Music Hub** — music, artists and community.
+- **Tizibane Social Media App** — social networking and digital connections.
+- **VisitMe App** — profiles, people and connections.
+- **Tizibane Business Connect** — A World of Business Possibilities.
+
+## Stack
+- Next.js App Router and TypeScript
+- Dedicated Neon Postgres database
+- Neon Managed Better Auth
+- Render Node web service
+
+## Local setup
+1. Install Node.js 22 or later.
+2. Run `npm install`.
+3. Copy `.env.example` to `.env.local`.
+4. Use the dedicated Royalty Fusion Neon project with Managed Better Auth enabled.
+5. Set `DATABASE_URL`, `NEON_AUTH_BASE_URL`, `NEON_AUTH_COOKIE_SECRET`, and `FUSION_ADMIN_EMAILS`.
+6. Apply the SQL migrations in `db/migrations` in numeric order to the Fusion database.
+7. Run `npm run dev`.
+
+Never commit `.env.local`, database URLs, cookie secrets, or other credentials.
+
+## Administrator security
+The administrator email allowlist is configured only in the hosting environment. Self-enrolment is rejected unless the submitted email is on that allowlist. All project-management API routes validate the active Neon Auth session and allowlisted email on the server. No database credentials are sent to the browser. Use a unique password of at least 12 characters.
+
+## Portfolio management
+The private admin workspace supports adding, editing, hiding, removing and reordering portfolio cards. Changes are stored in the Fusion database and shared across devices. Administrators can also choose the public portfolio presentation layout.
+
+## Deployment
+The preview is a Render Node web service connected to `feature/royalty-fusion-foundation`. Configure environment variables in Render. Do not merge to `main` or create a public production deployment until checks pass and the owner approves.
+
+
+## Portfolio media storage
+Platform logos and carousel images are stored in the dedicated Neon Object Storage bucket `royalty-fusion-media` (public-read for visitor display). The Render preview requires these environment variables: `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_ENDPOINT_URL_S3`, `AWS_REGION`, and `FUSION_MEDIA_BUCKET`. Use a Neon branch-scoped credential with `storage:write` scope for the server-side upload signer. Never commit the credential values. The admin workspace optimizes uploads to WebP, limits each image to 1 MB, and supports up to eight carousel images per platform.

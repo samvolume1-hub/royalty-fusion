@@ -1,0 +1,38 @@
+import type { Metadata, Viewport } from "next";
+import "./globals.css";
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://royalty-fusion-preview.onrender.com";
+const siteTitle = "Royalty Fusion | One Royalty. Four Powerful Platforms.";
+const siteDescription = "One home for four independent platforms: Royalty Music Hub, Tizibane Social, VisitMe and Tizibane Business Connect.";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  title: siteTitle,
+  description: siteDescription,
+  applicationName: "Royalty Fusion",
+  category: "technology",
+  alternates: { canonical: "/" },
+  icons: { icon: "/icon.svg", shortcut: "/icon.svg" },
+  openGraph: {
+    type: "website",
+    locale: "en_ZM",
+    url: "/",
+    siteName: "Royalty Fusion",
+    title: siteTitle,
+    description: siteDescription,
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Royalty Fusion — The Royal Portfolio" }]
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteTitle,
+    description: siteDescription,
+    images: ["/opengraph-image"]
+  },
+  robots: { index: true, follow: true }
+};
+
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#21170f" };
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return <html lang="en"><body>{children}</body></html>;
+}

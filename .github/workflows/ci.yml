@@ -1,0 +1,28 @@
+name: Royalty Fusion CI
+
+on:
+  push:
+    branches:
+      - feature/royalty-fusion-foundation
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install
+      - name: Report dependency advisories
+        run: |
+          npm audit --json > /tmp/fusion-audit.json || true
+          node -e "const a=require('/tmp/fusion-audit.json'); for (const [name, v] of Object.entries(a.vulnerabilities || {})) console.log(JSON.stringify({name, severity:v.severity, direct:v.isDirect, range:v.range, fixAvailable:v.fixAvailable, via:v.via.map(x => typeof x === 'string' ? x : {name:x.name,title:x.title,range:x.range})}));"
+      - name: Check code quality and unused code
+        run: npm run lint
+      - name: Verify production build
+        run: npm run build
