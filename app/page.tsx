@@ -44,12 +44,11 @@ export default async function Home() {
   return <main className="site-shell">
     <div className="watermark" aria-hidden="true"><FusionMark /></div>
     <header className="topbar">
-      <Link className="brand" href="/"><span className="brand-symbol"><FusionMark /></span><span>ROYALTY <b>FUSION</b><small>THE ROYAL PORTFOLIO</small></span></Link>
+      <div className="header-tagline">One home.<br /><em>Endless possibilities.</em></div>
       <Link className="admin-link" href="/auth/sign-in">ADMIN ACCESS <span aria-hidden="true">↗</span></Link>
     </header>
     <section className="hero">
-      <p className="eyebrow">ONE ROYALTY. FOUR POWERFUL PLATFORMS.</p>
-      <h1>One home.<br /><span>Endless possibilities.</span></h1>
+      <div className="hero-brand-lockup"><span className="hero-brand-emblem"><FusionMark /></span><div className="hero-brand-name">ROYALTY <b>FUSION</b></div><p className="hero-brand-subtitle">THE ROYAL PORTFOLIO</p></div>
       <p className="hero-copy">A connected world of music, people, social experiences and business — brought together under one Royalty umbrella.</p>
       <div className="hero-rule"><span /><small>DISCOVER THE ECOSYSTEM</small><span /></div>
     </section>
