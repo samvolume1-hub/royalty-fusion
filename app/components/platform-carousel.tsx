@@ -49,7 +49,8 @@ const nextRotationDelay = () => MIN_ROTATION_MS + Math.random() * (MAX_ROTATION_
 
 export default function PlatformCarousel({ slug, url, name, images = [] }: { slug: string; url: string; name: string; images?: Slide[] }) {
   const defaults = carouselSets[slug];
-  const slides = images.length ? images : defaults?.slides ?? [];\n  const set = slides.length ? { slides } : undefined;
+  const slides = images.length ? images : defaults?.slides ?? [];
+  const set = slides.length ? { slides } : undefined;
   const [active, setActive] = useState(0);
   const [inView, setInView] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);
