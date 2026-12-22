@@ -23,7 +23,7 @@ export async function POST(request: NextRequest) {
 
   try {
     const key = "projects/" + projectId + "/" + crypto.randomUUID() + ".webp";
-    const client = new S3Client({ region, endpoint, forcePathStyle: true, credentials: { accessKeyId, secretAccessKey } });
+    const client = new S3Client({ region, endpoint, forcePathStyle: true, requestChecksumCalculation: "WHEN_REQUIRED", credentials: { accessKeyId, secretAccessKey } });
     const command = new PutObjectCommand({ Bucket: bucket, Key: key, ContentType: contentType, CacheControl: "public, max-age=31536000, immutable" });
     const uploadUrl = await getSignedUrl(client, command, { expiresIn: 120 });
     const publicUrl = endpoint.replace(/\/$/, "") + "/" + bucket + "/" + key;
