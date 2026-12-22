@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://royalty-fusion-preview.onrender.com";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://royalty-fusion-main-preview.onrender.com";
 const siteTitle = "Royalty Fusion | One Royalty. Four Powerful Platforms.";
-const siteDescription = "One home for four independent platforms: Royalty Music Hub, Tizibane Social, VisitMe and Tizibane Business Connect.";
+const siteDescription = "One home for four independent platforms: Royalty Music Hub, Tizibane Social Media App, VisitMe App and Tizibane Business World.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
