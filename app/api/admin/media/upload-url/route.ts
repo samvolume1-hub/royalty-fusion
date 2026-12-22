@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { S3Client, PutObjectCommand } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import { isFusionAdmin } from "@/lib/admin";
+import { getSql } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 
@@ -11,7 +12,7 @@ export async function POST(request: NextRequest) {
   const projectId = String(body.projectId ?? "").trim();
   const contentType = String(body.contentType ?? "").trim();
   const size = Number(body.size ?? 0);
-  if (!projectId || !/^[a-zA-Z0-9-]{1,80}$/.test(projectId)) return NextResponse.json({ error: "Invalid platform identifier." }, { status: 400 });
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(projectId)) return NextResponse.json({ error: "Invalid platform identifier." }, { status: 400 });
   if (contentType !== "image/webp" || !Number.isFinite(size) || size < 1 || size > 1_000_000) return NextResponse.json({ error: "Please use a WebP image under 1 MB." }, { status: 413 });
 
   const bucket = process.env.FUSION_MEDIA_BUCKET;
@@ -22,6 +23,9 @@ export async function POST(request: NextRequest) {
   if (!bucket || !endpoint || !region || !accessKeyId || !secretAccessKey) return NextResponse.json({ error: "Media storage is not configured yet." }, { status: 503 });
 
   try {
+    const sql = getSql();
+    const projects = await sql`SELECT id FROM portfolio_projects WHERE id = ${projectId} LIMIT 1`;
+    if (!projects.length) return NextResponse.json({ error: "Platform not found." }, { status: 404 });
     const key = "projects/" + projectId + "/" + crypto.randomUUID() + ".webp";
     const client = new S3Client({ region, endpoint, forcePathStyle: true, requestChecksumCalculation: "WHEN_REQUIRED", credentials: { accessKeyId, secretAccessKey } });
     const command = new PutObjectCommand({ Bucket: bucket, Key: key, ContentType: contentType, CacheControl: "public, max-age=31536000, immutable" });
