@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import BrandEmblem from "@/app/components/brand-emblem";
 
 type Slide = { src: string; alt: string; title: string; eyebrow: string };
 type CarouselSet = { slides: Slide[] };
@@ -47,7 +48,7 @@ const MIN_ROTATION_MS = 6_000;
 const MAX_ROTATION_MS = 8_000;
 const nextRotationDelay = () => MIN_ROTATION_MS + Math.random() * (MAX_ROTATION_MS - MIN_ROTATION_MS);
 
-export default function PlatformCarousel({ slug, url, name, images = [] }: { slug: string; url: string; name: string; images?: Slide[] }) {
+export default function PlatformCarousel({ slug, url, name, logoUrl, images = [] }: { slug: string; url: string; name: string; logoUrl?: string; images?: Slide[] }) {
   const defaults = carouselSets[slug];
   const slides = images.length ? images : defaults?.slides ?? [];
   const set = useMemo(() => slides.length ? { slides } : undefined, [slides]);
@@ -115,6 +116,7 @@ export default function PlatformCarousel({ slug, url, name, images = [] }: { slu
     <div className="platform-carousel" data-carousel-slug={slug} aria-label={`${name} image carousel`}>
       <a className="carousel-image-link" href={url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${name}` }>
         <img key={slide.src} className={`carousel-image carousel-image-${slug}`} src={slide.src} alt={slide.alt} loading="lazy" decoding="async" />
+        <span className="carousel-brand-mark" aria-label={`${name} brand mark`}>{logoUrl ? <img src={logoUrl} alt="" /> : <BrandEmblem slug={slug} />}</span>
       </a>
       <div className="carousel-controls">
         <div className="carousel-arrows">
