@@ -36,7 +36,16 @@ const carouselSets: Record<string, CarouselSet> = {
   }
 };
 
-const ROTATION_MS = 20_000 / 3;
+// Each platform gets a distinct initial phase; clocks remain independent.
+const START_OFFSETS_MS: Record<string, number> = {
+  "royalty-music-hub": 0,
+  "tizibane-social-media-app": 5_200,
+  "visitme-app": 10_800,
+  "tizibane-business-world": 16_200
+};
+const MIN_ROTATION_MS = 6_000;
+const MAX_ROTATION_MS = 8_000;
+const nextRotationDelay = () => MIN_ROTATION_MS + Math.random() * (MAX_ROTATION_MS - MIN_ROTATION_MS);
 
 export default function PlatformCarousel({ slug, url, name }: { slug: string; url: string; name: string }) {
   const set = carouselSets[slug];
@@ -72,9 +81,22 @@ export default function PlatformCarousel({ slug, url, name }: { slug: string; ur
 
   useEffect(() => {
     if (!inView || !pageVisible || reducedMotion || !set) return;
-    const timer = window.setInterval(() => setActive((current) => (current + 1) % set.slides.length), ROTATION_MS);
-    return () => window.clearInterval(timer);
-  }, [inView, pageVisible, reducedMotion, set]);
+    let timer: number;
+    let cancelled = false;
+    const startOffset = START_OFFSETS_MS[slug] ?? 0;
+    const scheduleNext = (delay: number) => {
+      timer = window.setTimeout(() => {
+        if (cancelled) return;
+        setActive((current) => (current + 1) % set.slides.length);
+        scheduleNext(nextRotationDelay());
+      }, delay);
+    };
+    scheduleNext(startOffset + nextRotationDelay());
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [inView, pageVisible, reducedMotion, set, slug]);
 
   useEffect(() => {
     if (!inView || !set) return;
