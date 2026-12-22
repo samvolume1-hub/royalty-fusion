@@ -217,3 +217,8 @@
  .layout-list .project-card .carousel-image-link{height:clamp(160px,48vw,240px)}
 }
 @media(prefers-reduced-motion:reduce){.project-card{transition:none}}
+
+
+/* Place each platform identity mark on the left side of its carousel. */
+.project-card .carousel-brand-mark{left:11px;right:auto}
+@media(max-width:560px){.project-card .carousel-brand-mark{left:8px;right:auto}}
