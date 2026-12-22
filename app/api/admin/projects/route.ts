@@ -13,7 +13,7 @@ export async function GET() {
   try {
     const sql = getSql();
     const projects = await sql`
-      SELECT id, slug, name, description, url, category, sort_order, is_active
+      SELECT id, slug, name, description, url, category, sort_order, is_active, logo_url, carousel_images
       FROM portfolio_projects
       ORDER BY sort_order ASC, created_at ASC
     `;
@@ -45,7 +45,7 @@ export async function POST(request: NextRequest) {
         ${name}, ${description}, ${url}, ${category},
         COALESCE((SELECT MAX(sort_order) + 1 FROM portfolio_projects), 0), true
       )
-      RETURNING id, slug, name, description, url, category, sort_order, is_active
+      RETURNING id, slug, name, description, url, category, sort_order, is_active, logo_url, carousel_images
     `;
     return NextResponse.json({ project: rows[0] }, { status: 201 });
   } catch (error) {
@@ -64,6 +64,11 @@ export async function PATCH(request: NextRequest) {
   const category = String(body.category ?? "Platform").trim();
   const sortOrder = Number(body.sort_order);
   const isActive = Boolean(body.is_active);
+  const logoUrl = body.logo_url == null ? null : String(body.logo_url);
+  const carouselImages = Array.isArray(body.carousel_images) ? body.carousel_images : [];
+  if ((logoUrl && logoUrl.length > 1_000_000) || carouselImages.length > 8 || carouselImages.some((image: unknown) => typeof image !== 'object' || image === null || typeof (image as {src?: unknown}).src !== 'string' || ((image as {src: string}).src.length > 1_000_000))) {
+    return NextResponse.json({ error: "Logo/image uploads exceed the supported limits (1 MB each, up to 8 carousel images)." }, { status: 413 });
+  }
 
   if (!id || !name || !description || !url || !Number.isFinite(sortOrder)) {
     return NextResponse.json({ error: "All project fields are required." }, { status: 400 });
@@ -75,6 +80,7 @@ export async function PATCH(request: NextRequest) {
       UPDATE portfolio_projects
       SET name = ${name}, description = ${description}, url = ${url},
           category = ${category}, sort_order = ${sortOrder}, is_active = ${isActive},
+          logo_url = ${logoUrl}, carousel_images = ${JSON.stringify(carouselImages)}::jsonb,
           updated_at = now()
       WHERE id = ${id}
       RETURNING id, slug, name, description, url, category, sort_order, is_active
