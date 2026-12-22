@@ -51,6 +51,8 @@ export default function AdminDashboard() {
     } catch (error) { setMessage(error instanceof Error ? error.message : "Could not load your portfolio."); }
     finally { setLoading(false); }
   }
+  // Initial data loading is an external fetch; state updates occur after the requests settle.
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { void refresh(); }, []);
   async function saveLayout(nextLayout: PortfolioLayout) {
     setLayout(nextLayout); setSavingLayout(true); setMessage("");
