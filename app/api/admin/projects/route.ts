@@ -4,6 +4,10 @@ import { isFusionAdmin } from "@/lib/admin";
 
 export const dynamic = "force-dynamic";
 
+function isHttpsUrl(value: string): boolean {
+  try { return new URL(value).protocol === "https:"; } catch { return false; }
+}
+
 async function authorize() {
   return isFusionAdmin();
 }
@@ -35,8 +39,10 @@ export async function POST(request: NextRequest) {
   if (!name || !description || !url) {
     return NextResponse.json({ error: "Name, description and destination URL are required." }, { status: 400 });
   }
+  if (name.length > 120 || description.length > 240 || category.length > 60 || !isHttpsUrl(url)) {
+    return NextResponse.json({ error: "Use a secure HTTPS destination and keep platform details within the supported limits." }, { status: 400 });
+  }
   try {
-    new URL(url);
     const sql = getSql();
     const rows = await sql`
       WITH allocation_lock AS MATERIALIZED (
@@ -84,16 +90,29 @@ export async function PATCH(request: NextRequest) {
   const logoUrl = body.logo_url == null ? null : String(body.logo_url);
   const carouselImages = Array.isArray(body.carousel_images) ? body.carousel_images : [];
   const allowedThemes = ["royal-plum", "forest-green", "midnight-blue", "warm-bronze", "ocean-teal", "royal-indigo", "burgundy", "slate-silver", "emerald", "copper", "deep-ocean", "aubergine"];
-  const cardTheme = allowedThemes.includes(String(body.card_theme ?? "")) ? String(body.card_theme) : null;
-  if ((logoUrl && logoUrl.length > 1_000_000) || carouselImages.length > 8 || carouselImages.some((image: unknown) => typeof image !== 'object' || image === null || typeof (image as {src?: unknown}).src !== 'string' || ((image as {src: string}).src.length > 1_000_000))) {
+  if (body.card_theme != null && !allowedThemes.includes(String(body.card_theme))) {
+    return NextResponse.json({ error: "Choose a supported platform colour." }, { status: 400 });
+  }
+  const cardTheme = body.card_theme == null ? null : String(body.card_theme);
+  const invalidImage = carouselImages.some((image: unknown) => {
+    if (typeof image !== "object" || image === null) return true;
+    const item = image as { src?: unknown; alt?: unknown; title?: unknown; eyebrow?: unknown };
+    return typeof item.src !== "string" || item.src.length > 1_000_000 || !isHttpsUrl(item.src)
+      || typeof item.alt !== "string" || item.alt.length > 240
+      || typeof item.title !== "string" || item.title.length > 120
+      || typeof item.eyebrow !== "string" || item.eyebrow.length > 80;
+  });
+  if ((logoUrl && (logoUrl.length > 1_000_000 || !isHttpsUrl(logoUrl))) || carouselImages.length > 8 || invalidImage) {
     return NextResponse.json({ error: "Logo/image uploads exceed the supported limits (1 MB each, up to 8 carousel images)." }, { status: 413 });
   }
 
   if (!id || !name || !description || !url || !Number.isFinite(sortOrder)) {
     return NextResponse.json({ error: "All project fields are required." }, { status: 400 });
   }
+  if (name.length > 120 || description.length > 240 || category.length > 60 || !isHttpsUrl(url)) {
+    return NextResponse.json({ error: "Use a secure HTTPS destination and keep platform details within the supported limits." }, { status: 400 });
+  }
   try {
-    new URL(url);
     const sql = getSql();
     const rows = await sql`
       UPDATE portfolio_projects
