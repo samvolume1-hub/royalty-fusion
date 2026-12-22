@@ -1,5 +1,3 @@
-import type { ReactNode } from "react";
-
 type FusionMarkProps = { className?: string; title?: string };
 
 export default function FusionMark({ className = "fusion-mark", title = "Royalty Fusion connected-platform emblem" }: FusionMarkProps) {
