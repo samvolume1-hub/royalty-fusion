@@ -37,7 +37,6 @@ export default function AdminDashboard() {
   const [savingLayout, setSavingLayout] = useState(false);
   const [form, setForm] = useState({ name: "", description: "", url: "", category: "Platform" });
   async function refresh() {
-    setLoading(true);
     try {
       const [projectsResponse, settingsResponse] = await Promise.all([
         fetch("/api/admin/projects", { cache: "no-store" }),
