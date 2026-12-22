@@ -314,3 +314,28 @@
 @media(max-width:850px){.social-strip{margin-bottom:30px;padding:23px 10px 25px}.royalty-social{gap:18px}.royalty-social-link{width:62px;height:62px;border-radius:18px}}
 @media(max-width:560px){.social-strip{margin-bottom:22px;padding:20px 5px 22px}.royalty-social{gap:13px}.royalty-social-link{width:clamp(52px,15vw,60px);height:clamp(52px,15vw,60px);border-radius:16px}.royalty-social-link svg{width:64%;height:64%}}
 @media(prefers-reduced-motion:reduce){.royalty-social-link{transition:none}}
+
+
+/* Final admin usability polish: resilient fields and comfortable touch targets. */
+.manage-card-head strong{min-width:0;overflow-wrap:anywhere}
+.move-controls button{width:40px;height:40px;min-width:40px;min-height:40px;touch-action:manipulation}
+.gallery-item-controls button{width:36px;height:36px;min-width:36px;min-height:36px;touch-action:manipulation}
+.manage-actions .button,.manage-actions .delete-link{min-height:42px}
+.visibility-toggle input{width:18px;height:18px;accent-color:#9b682f}
+@media(max-width:850px){
+  .brand-media-editor{grid-template-columns:minmax(0,1fr);gap:16px}
+  .gallery-manage-item{grid-template-columns:58px minmax(0,1fr) auto}
+  .gallery-item-controls button{width:38px;height:38px;min-width:38px;min-height:38px}
+  .move-controls button{width:42px;height:42px;min-width:42px;min-height:42px}
+}
+@media(max-width:560px){
+  .manage-card-head{align-items:flex-start;gap:8px}
+  .manage-card-head strong{padding-top:9px;font-size:11px}
+  .gallery-manage-item{grid-template-columns:52px minmax(0,1fr)}
+  .gallery-manage-item>img{width:52px;height:52px}
+  .gallery-item-controls{grid-column:1/-1;display:flex;justify-content:flex-end;gap:8px}
+  .gallery-item-controls button{width:42px;height:42px;min-width:42px;min-height:42px}
+  .manage-actions{gap:8px}
+  .manage-actions .button,.manage-actions .delete-link{min-height:44px}
+  .visibility-toggle{min-height:44px}
+}
