@@ -2,13 +2,15 @@ import Link from "next/link";
 import { getSql } from "@/lib/db";
 import { defaultProjects, type PortfolioProject } from "@/lib/default-projects";
 import PlatformCarousel from "@/app/components/platform-carousel";
+import BrandEmblem from "@/app/components/brand-emblem";
 export const dynamic = "force-dynamic";
 type PortfolioLayout = "grid" | "list" | "compact";
+type CarouselImage = { src: string; alt: string; title: string; eyebrow: string };
 async function loadProjects(): Promise<PortfolioProject[]> {
   if (!process.env.DATABASE_URL) return defaultProjects;
   try {
     const sql = getSql();
-    const rows = await sql`SELECT id, slug, name, description, url, category, sort_order FROM portfolio_projects WHERE is_active = true ORDER BY sort_order ASC, created_at ASC`;
+    const rows = await sql`SELECT id, slug, name, description, url, category, sort_order, logo_url, carousel_images FROM portfolio_projects WHERE is_active = true ORDER BY sort_order ASC, created_at ASC`;
     return rows.length ? rows as PortfolioProject[] : defaultProjects;
   } catch (error) {
     console.error("Fusion database is not ready yet:", error);
@@ -55,9 +57,9 @@ export default async function Home() {
       <div className="section-heading"><div><p className="eyebrow">THE ROYAL COLLECTION</p><h2 id="portfolio-heading">Four worlds. One vision.</h2></div><p className="section-note">Choose a platform and step inside.</p></div>
       <div className={`project-grid layout-${layout}`}>{projects.map((project, index) => <article className="project-card" key={project.id}>
         <div className="card-topline"><span>0{index + 1}</span><span>{project.category}</span></div>
-        <div className="card-emblem" aria-hidden="true">{["♫", "◉", "⌂", "✦"][index % 4]}</div>
+        <div className="card-emblem" aria-label={`${project.name} emblem`}>{project.logo_url ? <img className="project-logo" src={project.logo_url} alt={`${project.name} logo`} /> : <BrandEmblem slug={project.slug} />}</div>
         <h3>{project.name}</h3><p>{project.description}</p>
-        <PlatformCarousel slug={project.slug} url={project.url} name={project.name} />
+        <PlatformCarousel slug={project.slug} url={project.url} name={project.name} images={(project.carousel_images ?? []) as CarouselImage[]} />
         <a className="launch-link" href={project.url} target="_blank" rel="noreferrer">EXPLORE PLATFORM <span aria-hidden="true">↗</span></a>
       </article>)}</div>
     </section>
