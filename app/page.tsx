@@ -4,6 +4,7 @@ import { defaultProjects, type PortfolioProject } from "@/lib/default-projects";
 import PlatformCarousel from "@/app/components/platform-carousel";
 import ProjectCard from "@/app/components/project-card";
 import SocialLinks from "@/app/components/social-links";
+import ShareButton from "@/app/components/share-button";
 import { getCardTheme } from "@/lib/card-themes";
 export const dynamic = "force-dynamic";
 type PortfolioLayout = "grid" | "list" | "compact";
@@ -62,6 +63,7 @@ export default async function Home() {
       <div className="hero-brand-lockup"><span className="hero-brand-emblem"><FusionMark /></span><div className="hero-brand-name">ROYALTY <b>FUSION</b></div><p className="hero-brand-subtitle">THE ROYAL PORTFOLIO</p></div>
       <p className="hero-copy">APP LAUNCHPAD</p>
       <div className="hero-rule"><span /><span /></div>
+      <ShareButton />
     </section>
     <section className="portfolio" aria-labelledby="portfolio-heading">
       <div className="section-heading"><div><p className="eyebrow">CHOOSE YOUR DESTINATION</p><h2 id="portfolio-heading">Pick an app. Click to open.</h2></div><p className="section-note">Choose any app below and click to launch.</p></div>
