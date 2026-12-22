@@ -51,7 +51,7 @@ export default function ShareButton() {
         <span className="fusion-share-chevron" aria-hidden="true">{open ? "−" : "+"}</span>
       </button>
       {open && <div className="fusion-share-menu" role="dialog" aria-label="Share Royalty Fusion">
-        <div className="fusion-share-heading"><span className="fusion-share-kicker">PASS IT ON</span><strong>Share the Royal Portfolio</strong><p>Choose where you’d like to share our world.</p></div>
+        <button className="fusion-share-close" type="button" onClick={() => setOpen(false)} aria-label="Close share options">×</button><div className="fusion-share-heading"><span className="fusion-share-kicker">PASS IT ON</span><strong>Share the Royal Portfolio</strong><p>Choose where you’d like to share our world.</p></div>
         <div className="fusion-share-grid">
           {destinations.map((item) => <a className={`fusion-share-option ${item.mark}`} key={item.label} href={item.href(encodedUrl(), encodedText())} target={item.label === "Email" ? undefined : "_blank"} rel={item.label === "Email" ? undefined : "noopener noreferrer"}>
             <span className="fusion-share-icon" aria-hidden="true">{item.glyph}</span><span>{item.label}</span>
