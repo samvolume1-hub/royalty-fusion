@@ -35,6 +35,7 @@ export default function AdminDashboard() {
   const [message, setMessage] = useState("");
   const [layout, setLayout] = useState<PortfolioLayout>("grid");
   const [savingLayout, setSavingLayout] = useState(false);
+  const [backupLoading, setBackupLoading] = useState(false);
   const [form, setForm] = useState({ name: "", description: "", url: "", category: "Platform" });
   async function refresh() {
     try {
@@ -54,6 +55,26 @@ export default function AdminDashboard() {
   // Initial data loading is an external fetch; state updates occur after the requests settle.
   // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { void refresh(); }, []);
+  async function downloadBackup() {
+    setBackupLoading(true); setMessage("");
+    try {
+      const response = await fetch("/api/admin/backup", { cache: "no-store" });
+      if (!response.ok) {
+        const data = await response.json().catch(() => ({}));
+        throw new Error(data.error || "Could not create the portfolio backup.");
+      }
+      const blob = await response.blob();
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "royalty-fusion-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+      document.body.appendChild(link); link.click(); link.remove();
+      URL.revokeObjectURL(url);
+      setMessage("Portfolio backup downloaded. Keep it somewhere safe.");
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Could not download the portfolio backup.");
+    } finally { setBackupLoading(false); }
+  }
   async function saveLayout(nextLayout: PortfolioLayout) {
     setLayout(nextLayout); setSavingLayout(true); setMessage("");
     try {
@@ -103,7 +124,7 @@ export default function AdminDashboard() {
     setProjects((current) => current.map((project) => project.id === id ? { ...project, ...patch } : project));
   }
   return <section className="admin-content">
-    <div className="admin-section-head"><div><p className="eyebrow">YOUR PLATFORMS</p><h2>Manage the collection</h2></div><span className="count-pill">{projects.length} cards</span></div>
+    <div className="admin-section-head"><div><p className="eyebrow">YOUR PLATFORMS</p><h2>Manage the collection</h2></div><div className="admin-head-actions"><span className="count-pill">{projects.length} cards</span><button className="button button-outline" type="button" onClick={() => void downloadBackup()} disabled={backupLoading}>{backupLoading ? "Preparing backup…" : "↓ Download backup"}</button></div></div><p className="muted backup-hint">Export your platform details, layout settings and image references as a JSON backup. Uploaded images remain safely in your configured media storage.</p>
     <div className="layout-settings">
       <div><p className="eyebrow">PUBLIC PRESENTATION</p><strong>Choose your portfolio layout</strong><p className="muted">This changes the way every visitor sees your platform cards.</p></div>
       <label>Display style<select value={layout} disabled={savingLayout} onChange={(event) => void saveLayout(event.target.value as PortfolioLayout)}><option value="grid">Royal grid</option><option value="list">Editorial list</option><option value="compact">Compact tiles</option></select></label>
