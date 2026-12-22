@@ -3,6 +3,7 @@ import { getSql } from "@/lib/db";
 import { defaultProjects, type PortfolioProject } from "@/lib/default-projects";
 import PlatformCarousel from "@/app/components/platform-carousel";
 import ProjectCard from "@/app/components/project-card";
+import SocialLinks from "@/app/components/social-links";
 import { getCardTheme } from "@/lib/card-themes";
 export const dynamic = "force-dynamic";
 type PortfolioLayout = "grid" | "list" | "compact";
@@ -70,6 +71,9 @@ export default async function Home() {
         <div className="project-card-copy"><h3>{project.name}</h3><p>{project.description}</p></div>
         <a className="launch-link" href={project.url} target="_blank" rel="noreferrer">{launchLabel(project.slug)} <span aria-hidden="true">↗</span></a>
       </ProjectCard>)}</div>}
+    </section>
+    <section className="social-strip" aria-label="Connect with Royalty">
+      <SocialLinks />
     </section>
     <footer className="footer"><div className="footer-brand">ROYALTY <b>FUSION</b></div><p>Independent platforms. One shared vision.</p><small>© {new Date().getFullYear()} ROYALTY FUSION</small></footer>
   </main>;
