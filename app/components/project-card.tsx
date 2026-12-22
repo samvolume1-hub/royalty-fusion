@@ -1,8 +1,9 @@
 "use client";
 
-import type { KeyboardEvent, MouseEvent, ReactNode } from "react";
+import type { CSSProperties, KeyboardEvent, MouseEvent, ReactNode } from "react";
+import type { CardTheme } from "@/lib/card-themes";
 
-export default function ProjectCard({ url, name, slug, children }: { url: string; name: string; slug: string; children: ReactNode }) {
+export default function ProjectCard({ url, name, slug, theme, children }: { url: string; name: string; slug: string; theme: CardTheme; children: ReactNode }) {
   const openPlatform = () => {
     window.open(url, "_blank", "noopener,noreferrer");
   };
@@ -30,7 +31,7 @@ export default function ProjectCard({ url, name, slug, children }: { url: string
       aria-label={`Open ${name}`}
       onClick={handleClick}
       onKeyDown={handleKeyDown}
-      style={{ cursor: "pointer" }}
+      style={{ cursor: "pointer", "--card-tone": theme.background, "--card-accent": theme.accent, "--card-soft": theme.soft } as CSSProperties}
     >
       {children}
     </article>
