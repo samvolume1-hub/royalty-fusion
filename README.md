@@ -35,3 +35,7 @@ The private admin workspace supports adding, editing, hiding, removing and reord
 
 ## Deployment
 The preview is a Render Node web service connected to `feature/royalty-fusion-foundation`. Configure environment variables in Render. Do not merge to `main` or create a public production deployment until checks pass and the owner approves.
+
+
+## Portfolio media storage
+Platform logos and carousel images are stored in the dedicated Neon Object Storage bucket `royalty-fusion-media` (public-read for visitor display). The Render preview requires these environment variables: `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_ENDPOINT_URL_S3`, `AWS_REGION`, and `FUSION_MEDIA_BUCKET`. Use a Neon branch-scoped credential with `storage:write` scope for the server-side upload signer. Never commit the credential values. The admin workspace optimizes uploads to WebP, limits each image to 1 MB, and supports up to eight carousel images per platform.
