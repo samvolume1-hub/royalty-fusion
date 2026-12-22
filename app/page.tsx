@@ -5,6 +5,7 @@ import PlatformCarousel from "@/app/components/platform-carousel";
 import ProjectCard from "@/app/components/project-card";
 import SocialLinks from "@/app/components/social-links";
 import ShareButton from "@/app/components/share-button";
+import FusionMark from "@/app/components/fusion-mark";
 import { getCardTheme } from "@/lib/card-themes";
 export const dynamic = "force-dynamic";
 type PortfolioLayout = "grid" | "list" | "compact";
@@ -40,16 +41,6 @@ function launchLabel(slug: string): string {
     "tizibane-business-world": "OPEN BUSINESS PLATFORM",
   };
   return labels[slug] ?? "OPEN PLATFORM";
-}
-function FusionMark() {
-  return <svg className="fusion-mark" viewBox="0 0 88 88" role="img" aria-label="Royalty Fusion emblem">
-    <circle cx="43" cy="44" r="27" fill="none" stroke="currentColor" strokeWidth="2.2" />
-    <circle cx="43" cy="44" r="19" fill="none" stroke="currentColor" strokeWidth="1.2" opacity=".65" />
-    <circle cx="18" cy="24" r="7" fill="none" stroke="currentColor" strokeWidth="2" />
-    <circle cx="67" cy="61" r="6" fill="none" stroke="currentColor" strokeWidth="2" />
-    <path d="M61 13l2.2 5.2 5.5.5-4.2 3.5 1.3 5.4-4.8-2.9-4.7 2.9 1.2-5.4-4.1-3.5 5.4-.5zM19 62l1.6 3.7 4 .4-3 2.5.9 3.9-3.5-2.1-3.4 2.1.9-3.9-3-2.5 4-.4z" fill="currentColor" />
-    <text x="43" y="55" textAnchor="middle" fontSize="34" fontWeight="700" fontFamily="Georgia,serif" fill="currentColor">R</text>
-  </svg>;
 }
 export default async function Home() {
   const [projects, layout] = await Promise.all([loadProjects(), loadLayout()]);
