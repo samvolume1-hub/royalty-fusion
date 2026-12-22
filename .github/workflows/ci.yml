@@ -22,5 +22,7 @@ jobs:
         run: |
           npm audit --json > /tmp/fusion-audit.json || true
           node -e "const a=require('/tmp/fusion-audit.json'); for (const [name, v] of Object.entries(a.vulnerabilities || {})) console.log(JSON.stringify({name, severity:v.severity, direct:v.isDirect, range:v.range, fixAvailable:v.fixAvailable, via:v.via.map(x => typeof x === 'string' ? x : {name:x.name,title:x.title,range:x.range})}));"
+      - name: Check code quality and unused code
+        run: npm run lint
       - name: Verify production build
         run: npm run build
