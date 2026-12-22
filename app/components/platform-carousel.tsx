@@ -113,14 +113,8 @@ export default function PlatformCarousel({ slug, url, name, images = [] }: { slu
 
   return (
     <div className="platform-carousel" data-carousel-slug={slug} aria-label={`${name} image carousel`}>
-      <a className="carousel-image-link" href={url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${name}: ${slide.title}`}>
+      <a className="carousel-image-link" href={url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${name}` }>
         <img key={slide.src} className={`carousel-image carousel-image-${slug}`} src={slide.src} alt={slide.alt} loading="lazy" decoding="async" />
-        <span className="carousel-shade" />
-        <span className="carousel-copy">
-          <span className="carousel-eyebrow">{slide.eyebrow}</span>
-          <strong>{slide.title}</strong>
-          <span className="carousel-cta">EXPLORE PLATFORM ↗</span>
-        </span>
       </a>
       <div className="carousel-controls">
         <span className="carousel-count"><b>{String(active + 1).padStart(2, "0")}</b> / {String(set.slides.length).padStart(2, "0")}</span>
