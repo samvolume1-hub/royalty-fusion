@@ -1,6 +1,6 @@
 export type PortfolioProject = {
   id: string; slug: string; name: string; description: string; url: string;
-  category: string; sort_order: number; is_active?: boolean;
+  category: string; sort_order: number; is_active?: boolean; logo_url?: string | null; carousel_images?: Array<{src:string;alt:string;title:string;eyebrow:string}>;
 };
 export const defaultProjects: PortfolioProject[] = [
   { id: "royalty-music-hub", slug: "royalty-music-hub", name: "ROYALTY MUSIC HUB", description: "Music, artists and community.", url: "https://royalty-music-hub-spotlight-preview.onrender.com", category: "Music & Culture", sort_order: 0 },
