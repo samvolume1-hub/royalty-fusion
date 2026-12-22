@@ -3,7 +3,6 @@ import { getSql } from "@/lib/db";
 import { defaultProjects, type PortfolioProject } from "@/lib/default-projects";
 import PlatformCarousel from "@/app/components/platform-carousel";
 import ProjectCard from "@/app/components/project-card";
-import BrandEmblem from "@/app/components/brand-emblem";
 export const dynamic = "force-dynamic";
 type PortfolioLayout = "grid" | "list" | "compact";
 type CarouselImage = { src: string; alt: string; title: string; eyebrow: string };
@@ -56,11 +55,10 @@ export default async function Home() {
     </section>
     <section className="portfolio" aria-labelledby="portfolio-heading">
       <div className="section-heading"><div><p className="eyebrow">THE ROYAL COLLECTION</p><h2 id="portfolio-heading">Four worlds. One vision.</h2></div><p className="section-note">Choose a platform and step inside.</p></div>
-      {projects.length === 0 ? <p className="section-note">The collection is being refreshed. Please check back soon.</p> : <div className={`project-grid layout-${layout}`}>{projects.map((project, index) => <ProjectCard key={project.id} url={project.url} name={project.name}>
+      {projects.length === 0 ? <p className="section-note">The collection is being refreshed. Please check back soon.</p> : <div className={`project-grid layout-${layout}`}>{projects.map((project, index) => <ProjectCard key={project.id} url={project.url} name={project.name} slug={project.slug}>
         <div className="card-topline"><span>0{index + 1}</span><span>{project.category}</span></div>
-        <div className="card-emblem" aria-label={`${project.name} emblem`}>{project.logo_url ? <img className="project-logo" src={project.logo_url} alt={`${project.name} logo`} /> : <BrandEmblem slug={project.slug} />}</div>
-        <h3>{project.name}</h3><p>{project.description}</p>
-        <PlatformCarousel slug={project.slug} url={project.url} name={project.name} images={(project.carousel_images ?? []) as CarouselImage[]} />
+        <PlatformCarousel slug={project.slug} url={project.url} name={project.name} logoUrl={project.logo_url ?? undefined} images={(project.carousel_images ?? []) as CarouselImage[]} />
+        <div className="project-card-copy"><h3>{project.name}</h3><p>{project.description}</p></div>
         <a className="launch-link" href={project.url} target="_blank" rel="noreferrer">EXPLORE PLATFORM <span aria-hidden="true">↗</span></a>
       </ProjectCard>)}</div>}
     </section>
