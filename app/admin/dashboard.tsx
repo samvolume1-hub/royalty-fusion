@@ -1,8 +1,22 @@
 "use client";
 import { useEffect, useState } from "react";
 import type { PortfolioProject } from "@/lib/default-projects";
-type EditableProject = PortfolioProject & { is_active: boolean };
+type EditableProject = PortfolioProject & { is_active: boolean; logo_url?: string | null; carousel_images?: Array<{src:string;alt:string;title:string;eyebrow:string}> };
 type PortfolioLayout = "grid" | "list" | "compact";
+async function optimizeImage(file: File, maxSide = 1400): Promise<string> {
+  const objectUrl = URL.createObjectURL(file);
+  try {
+    const image = new Image(); image.src = objectUrl; await image.decode();
+    const scale = Math.min(1, maxSide / Math.max(image.naturalWidth, image.naturalHeight));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(image.naturalWidth * scale)); canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+    const context = canvas.getContext("2d");
+    if (!context) throw new Error("Image processing is unavailable in this browser.");
+    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+    return canvas.toDataURL("image/webp", 0.82);
+  } finally { URL.revokeObjectURL(objectUrl); }
+}
+function imageTitle(fileName: string) { return fileName.replace(/\\.[^.]+$/, "").replace(/[-_]+/g, " ").trim(); }
 export default function AdminDashboard() {
   const [projects, setProjects] = useState<EditableProject[]>([]);
   const [loading, setLoading] = useState(true);
@@ -84,6 +98,12 @@ export default function AdminDashboard() {
     {message && <p className="status-message" role="status">{message}</p>}
     {loading ? <p className="muted">Loading your portfolio…</p> : <div className="manage-list">{projects.map((project, index) => <article className="manage-card" key={project.id}>
       <div className="manage-card-head"><span className="order-number">0{index + 1}</span><strong>{project.name}</strong><div className="move-controls"><button type="button" onClick={() => void moveProject(index, -1)} disabled={index === 0} aria-label="Move up">↑</button><button type="button" onClick={() => void moveProject(index, 1)} disabled={index === projects.length - 1} aria-label="Move down">↓</button></div></div>
+      <div className="brand-media-editor">
+        <div className="logo-upload-block"><p className="eyebrow">PLATFORM EMBLEM</p><div className="logo-upload-preview">{project.logo_url ? <img src={project.logo_url} alt={project.name + " logo preview"} /> : <span>Auto emblem</span>}</div><label>Upload / replace logo<input type="file" accept="image/*" onChange={async (event) => { const file = event.target.files?.[0]; if (!file) return; try { const logo_url = await optimizeImage(file, 700); updateProject(project.id, { logo_url }); setMessage("Logo ready — save changes to publish it."); } catch (error) { setMessage(error instanceof Error ? error.message : "Could not process logo."); } event.target.value = ""; }} /></label><button className="delete-link" type="button" onClick={() => updateProject(project.id, { logo_url: null })}>Use built-in emblem</button></div>
+        <div className="gallery-upload-block"><p className="eyebrow">CAROUSEL GALLERY <span className="count-pill">{project.carousel_images?.length ?? 0}/8 images</span></p><label>Add carousel images (multiple)<input type="file" accept="image/*" multiple disabled={(project.carousel_images?.length ?? 0) >= 8} onChange={async (event) => { const files = Array.from(event.target.files ?? []).slice(0, 8 - (project.carousel_images?.length ?? 0)); try { const additions = await Promise.all(files.map(async (file) => { const src = await optimizeImage(file, 1400); const title = imageTitle(file.name); return { src, alt: title, title, eyebrow: project.category.toUpperCase() }; })); updateProject(project.id, { carousel_images: [...(project.carousel_images ?? []), ...additions] }); setMessage("Images ready — save changes to publish the gallery."); } catch (error) { setMessage(error instanceof Error ? error.message : "Could not process gallery images."); } event.target.value = ""; }} /></label>
+          {(project.carousel_images?.length ?? 0) > 0 && <div className="gallery-manage">{project.carousel_images?.map((image, imageIndex) => <div className="gallery-manage-item" key={project.id + "-" + imageIndex}><img src={image.src} alt={image.alt} /><div><strong>{image.title}</strong><input aria-label="Image caption" value={image.title} onChange={(e) => updateProject(project.id, { carousel_images: project.carousel_images?.map((item, i) => i === imageIndex ? { ...item, title: e.target.value } : item) })} /><input aria-label="Image eyebrow" value={image.eyebrow} onChange={(e) => updateProject(project.id, { carousel_images: project.carousel_images?.map((item, i) => i === imageIndex ? { ...item, eyebrow: e.target.value } : item) })} /></div><div className="gallery-item-controls"><button type="button" disabled={imageIndex === 0} onClick={() => { const next = [...(project.carousel_images ?? [])]; [next[imageIndex - 1], next[imageIndex]] = [next[imageIndex], next[imageIndex - 1]]; updateProject(project.id, { carousel_images: next }); }}>↑</button><button type="button" disabled={imageIndex === (project.carousel_images?.length ?? 0) - 1} onClick={() => { const next = [...(project.carousel_images ?? [])]; [next[imageIndex + 1], next[imageIndex]] = [next[imageIndex], next[imageIndex + 1]]; updateProject(project.id, { carousel_images: next }); }}>↓</button><button type="button" onClick={() => updateProject(project.id, { carousel_images: project.carousel_images?.filter((_, i) => i !== imageIndex) })}>×</button></div></div>)}</div>}
+        </div>
+      </div>
       <div className="manage-fields">
         <label>Platform name<input value={project.name} onChange={(e) => updateProject(project.id, { name: e.target.value })} /></label>
         <label>Short description<input value={project.description} onChange={(e) => updateProject(project.id, { description: e.target.value })} /></label>
