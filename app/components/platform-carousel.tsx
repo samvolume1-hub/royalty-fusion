@@ -117,8 +117,6 @@ export default function PlatformCarousel({ slug, url, name, images = [] }: { slu
         <img key={slide.src} className={`carousel-image carousel-image-${slug}`} src={slide.src} alt={slide.alt} loading="lazy" decoding="async" />
       </a>
       <div className="carousel-controls">
-        <span className="carousel-count"><b>{String(active + 1).padStart(2, "0")}</b> / {String(set.slides.length).padStart(2, "0")}</span>
-        <span className="carousel-progress" aria-hidden="true"><i style={{ width: `${((active + 1) / set.slides.length) * 100}%` }} /></span>
         <div className="carousel-arrows">
           <button type="button" onClick={() => move(-1)} aria-label={`Previous ${name} image`}>‹</button>
           <button type="button" onClick={() => move(1)} aria-label={`Next ${name} image`}>›</button>
