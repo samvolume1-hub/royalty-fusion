@@ -58,11 +58,11 @@ export default async function Home() {
     </header>
     <section className="hero">
       <div className="hero-brand-lockup"><span className="hero-brand-emblem"><FusionMark /></span><div className="hero-brand-name">ROYALTY <b>FUSION</b></div><p className="hero-brand-subtitle">THE ROYAL PORTFOLIO</p></div>
-      <p className="hero-copy">YOUR DIGITAL WORLD. FOUR POWERFUL PLATFORMS. One Royalty home for music, social connection, discovery and business.</p>
+      <p className="hero-copy">Where would you like to go?</p>
       <div className="hero-rule"><span /><small>APP LAUNCHPAD</small><span /></div>
     </section>
     <section className="portfolio" aria-labelledby="portfolio-heading">
-      <div className="section-heading"><div><p className="eyebrow">CHOOSE YOUR DESTINATION</p><h2 id="portfolio-heading">Where would you like to go?</h2></div><p className="section-note">Tap any platform below to open and explore it.</p></div>
+      <div className="section-heading"><div><p className="eyebrow">CHOOSE YOUR DESTINATION</p><h2 id="portfolio-heading">Pick an app. Click to open.</h2></div><p className="section-note">Choose any app below and click to launch.</p></div>
       {projects.length === 0 ? <p className="section-note">The collection is being refreshed. Please check back soon.</p> : <div className={`project-grid layout-${layout}`}>{projects.map((project, index) => <ProjectCard key={project.id} url={project.url} name={project.name} slug={project.slug}>
         <div className="card-topline"><span>0{index + 1}</span><span>{project.category}</span></div>
         <PlatformCarousel slug={project.slug} url={project.url} name={project.name} logoUrl={project.logo_url ?? undefined} images={(project.carousel_images ?? []) as CarouselImage[]} />
