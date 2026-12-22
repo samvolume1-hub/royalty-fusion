@@ -99,10 +99,11 @@ export async function PATCH(request: NextRequest) {
       UPDATE portfolio_projects
       SET name = ${name}, description = ${description}, url = ${url},
           category = ${category}, sort_order = ${sortOrder}, is_active = ${isActive},
+          card_theme = COALESCE(${cardTheme}, card_theme),
           logo_url = ${logoUrl}, carousel_images = ${JSON.stringify(carouselImages)}::jsonb,
           updated_at = now()
       WHERE id = ${id}
-      RETURNING id, slug, name, description, url, category, sort_order, is_active
+      RETURNING id, slug, name, description, url, category, sort_order, is_active, card_theme
     `;
     if (!rows.length) return NextResponse.json({ error: "Project not found." }, { status: 404 });
     return NextResponse.json({ project: rows[0] });
