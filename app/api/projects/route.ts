@@ -7,7 +7,7 @@ export async function GET() {
   try {
     const sql = getSql();
     const projects = await sql`
-      SELECT id, slug, name, description, url, category, sort_order
+      SELECT id, slug, name, description, url, category, sort_order, logo_url, carousel_images
       FROM portfolio_projects
       WHERE is_active = true
       ORDER BY sort_order ASC, created_at ASC
