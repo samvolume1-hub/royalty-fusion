@@ -29,6 +29,15 @@ async function loadLayout(): Promise<PortfolioLayout> {
     return "grid";
   }
 }
+function launchLabel(slug: string): string {
+  const labels: Record<string, string> = {
+    "royalty-music-hub": "OPEN MUSIC HUB",
+    "tizibane-social-media-app": "OPEN SOCIAL APP",
+    "visitme-app": "OPEN VISITME",
+    "tizibane-business-world": "OPEN BUSINESS PLATFORM",
+  };
+  return labels[slug] ?? "OPEN PLATFORM";
+}
 function FusionMark() {
   return <svg className="fusion-mark" viewBox="0 0 88 88" role="img" aria-label="Royalty Fusion emblem">
     <circle cx="43" cy="44" r="27" fill="none" stroke="currentColor" strokeWidth="2.2" />
@@ -49,16 +58,16 @@ export default async function Home() {
     </header>
     <section className="hero">
       <div className="hero-brand-lockup"><span className="hero-brand-emblem"><FusionMark /></span><div className="hero-brand-name">ROYALTY <b>FUSION</b></div><p className="hero-brand-subtitle">THE ROYAL PORTFOLIO</p></div>
-      <p className="hero-copy">A connected world of music, people, social experiences and business — brought together under one Royalty umbrella.</p>
-      <div className="hero-rule"><span /><small>DISCOVER THE ECOSYSTEM</small><span /></div>
+      <p className="hero-copy">YOUR DIGITAL WORLD. FOUR POWERFUL PLATFORMS. One Royalty home for music, social connection, discovery and business.</p>
+      <div className="hero-rule"><span /><small>APP LAUNCHPAD</small><span /></div>
     </section>
     <section className="portfolio" aria-labelledby="portfolio-heading">
-      <div className="section-heading"><div><p className="eyebrow">THE ROYAL COLLECTION</p><h2 id="portfolio-heading">Four worlds. One vision.</h2></div><p className="section-note">Choose a platform and step inside.</p></div>
+      <div className="section-heading"><div><p className="eyebrow">CHOOSE YOUR DESTINATION</p><h2 id="portfolio-heading">Where would you like to go?</h2></div><p className="section-note">Tap any platform below to open and explore it.</p></div>
       {projects.length === 0 ? <p className="section-note">The collection is being refreshed. Please check back soon.</p> : <div className={`project-grid layout-${layout}`}>{projects.map((project, index) => <ProjectCard key={project.id} url={project.url} name={project.name} slug={project.slug}>
         <div className="card-topline"><span>0{index + 1}</span><span>{project.category}</span></div>
         <PlatformCarousel slug={project.slug} url={project.url} name={project.name} logoUrl={project.logo_url ?? undefined} images={(project.carousel_images ?? []) as CarouselImage[]} />
         <div className="project-card-copy"><h3>{project.name}</h3><p>{project.description}</p></div>
-        <a className="launch-link" href={project.url} target="_blank" rel="noreferrer">EXPLORE PLATFORM <span aria-hidden="true">↗</span></a>
+        <a className="launch-link" href={project.url} target="_blank" rel="noreferrer">{launchLabel(project.slug)} <span aria-hidden="true">↗</span></a>
       </ProjectCard>)}</div>}
     </section>
     <footer className="footer"><div className="footer-brand">ROYALTY <b>FUSION</b></div><p>Independent platforms. One shared vision.</p><small>© {new Date().getFullYear()} ROYALTY FUSION</small></footer>
