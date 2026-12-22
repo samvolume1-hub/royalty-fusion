@@ -28,10 +28,11 @@ export default function BrandEmblem({ slug }: { slug: string }) {
       <circle cx="56" cy="55" r="39" fill={"url(#" + id + "gloss)"} opacity=".25"/>
       {slug === "royalty-music-hub" ? (
         <>
-          <path d="M32 27h49v10H44v13h31v10H44v26H32z" fill="#fff" opacity=".24"/>
-          <text x="55" y="82" textAnchor="middle" fontSize="67" fontWeight="900" fontFamily="Georgia,serif" fill="#fff" stroke={palette.dark} strokeWidth="1.5">R</text>
-          <path d="M83 14l4 8 9 1-6.5 6 1.5 9-8-4.5-8 4.5 1.5-9-6.5-6 9-1z" fill="#fff"/>
-          <circle cx="23" cy="77" r="5" fill="#fff"/>
+          <path d="M29 46a27 27 0 0 1 54 0" fill="none" stroke="#fff" strokeWidth="7" strokeLinecap="round"/>
+          <rect x="23" y="43" width="13" height="27" rx="6" fill="#fff"/><rect x="76" y="43" width="13" height="27" rx="6" fill="#fff"/>
+          <text x="56" y="83" textAnchor="middle" fontSize="64" fontWeight="900" fontFamily="Georgia,serif" fill="#fff" stroke={palette.dark} strokeWidth="1.5">R</text>
+          <path d="M40 28l-5-12 12 5 9-13 9 13 12-5-5 12z" fill="#fff" stroke={palette.dark} strokeWidth="1"/>
+          <circle cx="56" cy="19" r="3" fill="#f5c34b"/>
         </>
       ) : slug === "visitme-app" ? (
         <>
@@ -47,11 +48,17 @@ export default function BrandEmblem({ slug }: { slug: string }) {
           <path d="M39 48l12 11 7-5 7 5 10-10M32 58l10 9 9-7M80 58l-10 9-9-7" fill="none" stroke={palette.dark} strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round"/>
           <path d="M49 41l7-6 7 6-7 7z" fill="#ffe8a8"/>
         </>
+      ) : slug === "tizibane-social-media-app" ? (
+        <>
+          <path d="M29 25h54v15H64v48H48V40H29z" fill="#fff" stroke={palette.dark} strokeWidth="1.5" strokeLinejoin="round"/>
+          <circle cx="22" cy="28" r="6" fill="#fff"/><circle cx="90" cy="79" r="6" fill="#fff"/>
+          <path d="M18 76l7-7 7 7-7 7zM86 26l7-7 7 7-7 7z" fill="#fff"/>
+        </>
       ) : (
         <>
-          <path d="M48 20h16v27h28v16H64v29H48V63H20V47h28z" fill="#fff" stroke={palette.dark} strokeWidth="1.5" strokeLinejoin="round"/>
-          <circle cx="24" cy="24" r="7" fill="#fff"/><circle cx="88" cy="87" r="7" fill="#fff"/>
-          <path d="M20 82l7-7 7 7-7 7zM84 22l7-7 7 7-7 7z" fill="#fff"/>
+          <path d="M56 17l9 22 23 3-17 16 5 23-20-12-20 12 5-23-17-16 23-3z" fill="#fff" stroke={palette.dark} strokeWidth="1.5" strokeLinejoin="round"/>
+          <circle cx="23" cy="26" r="6" fill="#fff"/><circle cx="89" cy="83" r="6" fill="#fff"/>
+          <circle cx="88" cy="25" r="3" fill="#fff"/><circle cx="24" cy="84" r="3" fill="#fff"/>
         </>
       )}
     </svg>
