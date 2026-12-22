@@ -1,11 +1,11 @@
-"use client";
+import type { ReactNode } from "react";
 
 type SocialItem = {
   name: string;
   href: string;
   className: string;
   external?: boolean;
-  icon: React.ReactNode;
+  icon: ReactNode;
 };
 
 const socials: SocialItem[] = [
