@@ -8,7 +8,7 @@ export default function FusionMark({ className = "fusion-mark", title = "Royalty
         <path d="M29 29L44 44M71 29L56 44M29 71L44 56M71 71L56 56" />
       </g>
       <g>
-        <rect x="7" y="7" width="34" height="34" rx="10" fill="#8b5cf6"/>
+        <rect x="7" y="7" width="34" height="34" rx="10" fill="#f2b705"/>
         <rect x="59" y="7" width="34" height="34" rx="10" fill="#2dd4bf"/>
         <rect x="7" y="59" width="34" height="34" rx="10" fill="#fb7185"/>
         <rect x="59" y="59" width="34" height="34" rx="10" fill="#fbbf24"/>
