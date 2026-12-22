@@ -58,8 +58,8 @@ export default async function Home() {
     </header>
     <section className="hero">
       <div className="hero-brand-lockup"><span className="hero-brand-emblem"><FusionMark /></span><div className="hero-brand-name">ROYALTY <b>FUSION</b></div><p className="hero-brand-subtitle">THE ROYAL PORTFOLIO</p></div>
-      <p className="hero-copy">Where would you like to go?</p>
-      <div className="hero-rule"><span /><small>APP LAUNCHPAD</small><span /></div>
+      <p className="hero-copy">APP LAUNCHPAD</p>
+      <div className="hero-rule"><span /><span /></div>
     </section>
     <section className="portfolio" aria-labelledby="portfolio-heading">
       <div className="section-heading"><div><p className="eyebrow">CHOOSE YOUR DESTINATION</p><h2 id="portfolio-heading">Pick an app. Click to open.</h2></div><p className="section-note">Choose any app below and click to launch.</p></div>
