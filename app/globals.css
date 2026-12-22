@@ -389,3 +389,85 @@ html,body{background:#f7f9ff;color:#111827}
     opacity:.025;
   }
 }
+
+
+/* Royalty Fusion warm heritage palette — restore the approved cream, bronze and gold identity. */
+:root{
+  --ink:#2b1b10;
+  --ink-soft:#705844;
+  --gold:#f2b705;
+  --paper:#fff8ed;
+  --line:rgba(112,75,37,.19);
+}
+html,body{background:#fff8ed;color:#2b1b10}
+.site-shell{
+  background:
+    radial-gradient(ellipse at 82% 7%,rgba(255,190,82,.19),transparent 34%),
+    radial-gradient(ellipse at 8% 48%,rgba(217,139,69,.075),transparent 38%),
+    linear-gradient(135deg,#fffaf1 0%,#f8eddd 56%,#fff9ef 100%);
+}
+.header-tagline{color:#2b1b10}
+.header-tagline em{color:#d99a16}
+.hero-brand-lockup{color:#d99a16}
+.hero-brand-emblem{filter:drop-shadow(0 9px 18px rgba(154,98,27,.16))}
+.hero-brand-name{color:#2b1b10}
+.hero-brand-name b{color:#e5a900}
+.hero-brand-subtitle{color:#8a6843}
+.hero-copy{color:#5f4935}
+.hero-rule span{background:rgba(217,154,22,.52)}
+.admin-link{
+  border-color:rgba(185,126,45,.48);
+  color:#805322;
+  background:rgba(255,253,247,.72);
+}
+.admin-link:hover,.button-outline:hover{background:#f7e7c9}
+.section-heading .eyebrow{color:#a46d2c}
+.portfolio .section-heading .eyebrow:before{background:#f2b705}
+.footer{border-color:rgba(166,111,43,.2);color:#80674d}
+.footer-brand b{color:#d99a16}
+.social-strip{border-color:rgba(166,111,43,.22)}
+.royalty-social-link:focus-visible{outline-color:#e5a900}
+.fusion-share-trigger{
+  border:1px solid #a96d22;
+  color:#2b1b10;
+  background:linear-gradient(120deg,#f7c52e,#e9a900);
+  box-shadow:0 8px 22px rgba(154,98,27,.2);
+}
+.fusion-share-trigger:hover{box-shadow:0 12px 27px rgba(154,98,27,.26)}
+.fusion-share-menu{
+  border-color:rgba(185,126,45,.28);
+  background:rgba(255,250,241,.98);
+  box-shadow:0 12px 32px rgba(76,48,19,.13);
+}
+.fusion-share-menu a,.fusion-share-menu button{
+  border-color:rgba(185,126,45,.24);
+  color:#805322;
+  background:#fffdf8;
+}
+.fusion-share-menu a:hover,.fusion-share-menu button:hover{
+  border-color:#e5a900;
+  background:#fff1c9;
+}
+.fusion-share-status{color:#805322}
+.fusion-share-trigger:focus-visible,.fusion-share-menu a:focus-visible,.fusion-share-menu button:focus-visible{outline-color:#b87925}
+.auth-shell{
+  background:radial-gradient(ellipse at 80% 10%,rgba(255,190,82,.2),transparent 35%),#fff8ed;
+}
+.auth-brand span{color:#d99a16}
+.admin-shell{background:linear-gradient(135deg,#fffaf1,#f7ecdc)}
+.button-primary{color:#2b1b10;background:#f2b705}
+.button-primary:hover{background:#dfa000}
+.visibility-toggle input{accent-color:#e5a900}
+.status-message{border-left-color:#e5a900;color:#765326;background:#fff0d2}
+.count-pill{color:#805d36}
+.layout-settings,.manage-card,.add-panel{background:rgba(255,253,247,.78)}
+.brand-media-editor{background:rgba(255,248,237,.76)}
+.logo-upload-preview{background:linear-gradient(145deg,#fff8e8,#f4e0bd);color:#997449}
+@media(max-width:850px){
+  .hero{margin-top:54px}
+  .portfolio{margin-bottom:64px}
+}
+@media(max-width:560px){
+  .hero{margin:43px auto 46px}
+  .portfolio{margin-bottom:48px}
+}
