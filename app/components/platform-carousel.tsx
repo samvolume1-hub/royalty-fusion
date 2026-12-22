@@ -47,8 +47,8 @@ const MIN_ROTATION_MS = 6_000;
 const MAX_ROTATION_MS = 8_000;
 const nextRotationDelay = () => MIN_ROTATION_MS + Math.random() * (MAX_ROTATION_MS - MIN_ROTATION_MS);
 
-export default function PlatformCarousel({ slug, url, name }: { slug: string; url: string; name: string }) {
-  const set = carouselSets[slug];
+export default function PlatformCarousel({ slug, url, name, images = [] }: { slug: string; url: string; name: string; images?: Slide[] }) {
+  const defaults = carouselSets[slug];\n  const slides = images.length ? images : defaults?.slides ?? [];\n  const set = slides.length ? { slides } : undefined;
   const [active, setActive] = useState(0);
   const [inView, setInView] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);
