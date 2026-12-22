@@ -3,6 +3,7 @@ import { getSql } from "@/lib/db";
 import { defaultProjects, type PortfolioProject } from "@/lib/default-projects";
 import PlatformCarousel from "@/app/components/platform-carousel";
 import ProjectCard from "@/app/components/project-card";
+import { getCardTheme } from "@/lib/card-themes";
 export const dynamic = "force-dynamic";
 type PortfolioLayout = "grid" | "list" | "compact";
 type CarouselImage = { src: string; alt: string; title: string; eyebrow: string };
@@ -10,7 +11,7 @@ async function loadProjects(): Promise<PortfolioProject[]> {
   if (!process.env.DATABASE_URL) return defaultProjects;
   try {
     const sql = getSql();
-    const rows = await sql`SELECT id, slug, name, description, url, category, sort_order, logo_url, carousel_images FROM portfolio_projects WHERE is_active = true ORDER BY sort_order ASC, created_at ASC`;
+    const rows = await sql`SELECT id, slug, name, description, url, category, sort_order, card_theme, logo_url, carousel_images FROM portfolio_projects WHERE is_active = true ORDER BY sort_order ASC, created_at ASC`;
     return rows as PortfolioProject[];
   } catch (error) {
     console.error("Fusion database is not ready yet:", error);
@@ -63,7 +64,7 @@ export default async function Home() {
     </section>
     <section className="portfolio" aria-labelledby="portfolio-heading">
       <div className="section-heading"><div><p className="eyebrow">CHOOSE YOUR DESTINATION</p><h2 id="portfolio-heading">Pick an app. Click to open.</h2></div><p className="section-note">Choose any app below and click to launch.</p></div>
-      {projects.length === 0 ? <p className="section-note">The collection is being refreshed. Please check back soon.</p> : <div className={`project-grid layout-${layout}`}>{projects.map((project, index) => <ProjectCard key={project.id} url={project.url} name={project.name} slug={project.slug}>
+      {projects.length === 0 ? <p className="section-note">The collection is being refreshed. Please check back soon.</p> : <div className={`project-grid layout-${layout}`}>{projects.map((project, index) => <ProjectCard key={project.id} url={project.url} name={project.name} slug={project.slug} theme={getCardTheme(project.card_theme ?? defaultProjects.find((item) => item.slug === project.slug)?.card_theme)}>
         <div className="card-topline"><span>0{index + 1}</span><span>{project.category}</span></div>
         <PlatformCarousel slug={project.slug} url={project.url} name={project.name} logoUrl={project.logo_url ?? undefined} images={(project.carousel_images ?? []) as CarouselImage[]} />
         <div className="project-card-copy"><h3>{project.name}</h3><p>{project.description}</p></div>
