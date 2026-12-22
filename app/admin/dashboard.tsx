@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
 import type { PortfolioProject } from "@/lib/default-projects";
-type EditableProject = PortfolioProject & { is_active: boolean; logo_url?: string | null; carousel_images?: Array<{src:string;alt:string;title:string;eyebrow:string}> };
+import { CARD_THEMES, getCardTheme } from "@/lib/card-themes";
+type EditableProject = PortfolioProject & { is_active: boolean; card_theme?: string | null; logo_url?: string | null; carousel_images?: Array<{src:string;alt:string;title:string;eyebrow:string}> };
 type PortfolioLayout = "grid" | "list" | "compact";
 async function optimizeImage(file: File, maxSide = 1400): Promise<Blob> {
   const objectUrl = URL.createObjectURL(file);
@@ -119,11 +120,11 @@ export default function AdminDashboard() {
         <label>Platform name<input value={project.name} onChange={(e) => updateProject(project.id, { name: e.target.value })} /></label>
         <label>Short description<input value={project.description} onChange={(e) => updateProject(project.id, { description: e.target.value })} /></label>
         <label>Destination URL<input type="url" value={project.url} onChange={(e) => updateProject(project.id, { url: e.target.value })} /></label>
-        <label>Category<input value={project.category} onChange={(e) => updateProject(project.id, { category: e.target.value })} /></label>
+        <label>Category<input value={project.category} onChange={(e) => updateProject(project.id, { category: e.target.value })} /></label>\n        <label>Card colour<select value={project.card_theme ?? "royal-plum"} onChange={(e) => updateProject(project.id, { card_theme: e.target.value })}>{CARD_THEMES.map((theme) => <option key={theme.id} value={theme.id}>{theme.label}</option>)}</select><span className="theme-swatch" style={{ background: getCardTheme(project.card_theme).background, borderColor: getCardTheme(project.card_theme).accent }} /></label>
       </div>
       <div className="manage-actions"><label className="visibility-toggle"><input type="checkbox" checked={project.is_active} onChange={(e) => updateProject(project.id, { is_active: e.target.checked })} /> Visible on portfolio</label><button className="button button-outline" type="button" onClick={() => void saveProject(project)}>Save changes</button><button className="delete-link" type="button" onClick={() => void removeProject(project.id)}>Remove</button></div>
     </article>)}</div>}
-    <div className="add-panel"><p className="eyebrow">GROW THE ECOSYSTEM</p><h2>Add a platform</h2><p className="muted">New platforms start with a colorful built-in emblem. After adding one, upload its own logo and carousel gallery in its platform card above.</p>
+    <div className="add-panel"><p className="eyebrow">GROW THE ECOSYSTEM</p><h2>Add a platform</h2><p className="muted">New platforms receive an unused premium card colour automatically. You can change that colour at any time in the platform card above.</p>
       <form className="add-form" onSubmit={addProject}>
         <label>Platform name<input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></label>
         <label>Short description<input required value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} /></label>
