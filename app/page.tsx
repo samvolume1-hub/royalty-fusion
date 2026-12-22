@@ -61,7 +61,7 @@ export default async function Home() {
         <h3>{project.name}</h3><p>{project.description}</p>
         <PlatformCarousel slug={project.slug} url={project.url} name={project.name} images={(project.carousel_images ?? []) as CarouselImage[]} />
         <a className="launch-link" href={project.url} target="_blank" rel="noreferrer">EXPLORE PLATFORM <span aria-hidden="true">↗</span></a>
-      </article>)}</div>
+      </article>)}</div>}
     </section>
     <footer className="footer"><div className="footer-brand">ROYALTY <b>FUSION</b></div><p>Independent platforms. One shared vision.</p><small>© {new Date().getFullYear()} ROYALTY FUSION</small></footer>
   </main>;
