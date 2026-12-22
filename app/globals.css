@@ -244,3 +244,42 @@
  .hero-brand-name{font-size:clamp(21px,6vw,29px);letter-spacing:.075em}
  .hero-brand-subtitle{font-size:8px;letter-spacing:.27em}
 }
+
+
+/* Make the portfolio read immediately as an app launchpad.
+   Deliberately scoped to copy and launch actions; carousel internals stay locked. */
+.hero-copy{max-width:570px;font-size:clamp(13px,1.15vw,15px);font-weight:600;letter-spacing:.045em;line-height:1.8}
+.hero-rule small{font-weight:800;letter-spacing:.28em}
+.portfolio .section-heading{margin-bottom:25px}
+.portfolio .section-heading .eyebrow{display:inline-flex;align-items:center;gap:8px;margin-bottom:10px;color:#94612d}
+.portfolio .section-heading .eyebrow:before{content:"";display:inline-block;width:18px;height:2px;background:#bd8842}
+.portfolio .section-heading h2{font-size:clamp(27px,3.2vw,38px)}
+.portfolio .section-note{max-width:250px;line-height:1.65}
+.project-card .launch-link{
+  min-height:44px;margin:0 1px 1px;padding:10px 13px;
+  border:1px solid color-mix(in srgb,var(--card-accent) 62%,transparent);
+  border-radius:7px;color:var(--card-tone);
+  background:linear-gradient(115deg,var(--card-accent),color-mix(in srgb,var(--card-accent) 76%,white));
+  box-shadow:0 5px 13px rgba(0,0,0,.13);
+  font-size:9px;font-weight:900;letter-spacing:.105em;
+  transition:transform .18s ease,filter .18s ease,box-shadow .18s ease;
+}
+.project-card .launch-link span{font-size:18px;line-height:1}
+.project-card .launch-link:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 8px 18px rgba(0,0,0,.2)}
+.project-card .launch-link:focus-visible{outline:3px solid var(--card-accent);outline-offset:3px}
+@media(max-width:850px){
+  .hero-copy{max-width:520px}
+  .portfolio .section-note{max-width:310px}
+  .project-card .launch-link{min-height:46px;font-size:8px}
+}
+@media(max-width:560px){
+  .hero-copy{max-width:360px;margin:19px auto 24px;font-size:12px;line-height:1.7}
+  .hero-rule small{font-size:8px;letter-spacing:.22em}
+  .portfolio .section-heading{margin-bottom:18px}
+  .portfolio .section-heading h2{font-size:27px}
+  .portfolio .section-note{max-width:none;font-size:11px}
+  .project-card .launch-link{min-height:44px;padding:9px 10px;font-size:7px;letter-spacing:.075em}
+}
+@media(prefers-reduced-motion:reduce){
+  .project-card .launch-link{transition:none}
+}
