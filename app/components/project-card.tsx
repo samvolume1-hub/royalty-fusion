@@ -2,7 +2,7 @@
 
 import type { KeyboardEvent, MouseEvent, ReactNode } from "react";
 
-export default function ProjectCard({ url, name, children }: { url: string; name: string; children: ReactNode }) {
+export default function ProjectCard({ url, name, slug, children }: { url: string; name: string; slug: string; children: ReactNode }) {
   const openPlatform = () => {
     window.open(url, "_blank", "noopener,noreferrer");
   };
@@ -24,6 +24,7 @@ export default function ProjectCard({ url, name, children }: { url: string; name
   return (
     <article
       className="project-card"
+      data-platform={slug}
       role="link"
       tabIndex={0}
       aria-label={`Open ${name}`}
