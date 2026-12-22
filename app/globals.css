@@ -360,3 +360,32 @@ html,body{background:#f7f9ff;color:#111827}
 .button-primary:hover{background:#4338ca}
 .visibility-toggle input{accent-color:#4f46e5}
 @media(prefers-reduced-motion:reduce){.fusion-share-trigger{transition:none}}
+
+/* Royalty Fusion background watermark repair — keep the emblem decorative, quiet and contained. */
+.site-shell{isolation:isolate}
+.watermark{
+  top:23%;
+  right:3%;
+  width:min(26vw,360px);
+  z-index:0;
+  opacity:.055;
+  transform:rotate(-13deg);
+  transform-origin:center;
+}
+.watermark .fusion-mark{width:100%;height:auto}
+@media(max-width:850px) and (min-width:561px){
+  .watermark{
+    top:22%;
+    right:-28px;
+    width:240px;
+    opacity:.035;
+  }
+}
+@media(max-width:560px){
+  .watermark{
+    top:25%;
+    right:-48px;
+    width:170px;
+    opacity:.025;
+  }
+}
