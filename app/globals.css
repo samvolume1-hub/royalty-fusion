@@ -538,3 +538,23 @@ html,body{background:#fff8ed;color:#2b1b10}
 @media(max-width:850px){.social-strip{padding:11px 6px 13px}.royalty-social{gap:11px}.royalty-social-link{width:31px;height:31px;border-radius:7px}}
 @media(max-width:560px){.social-strip{padding:10px 4px 12px}.royalty-social{gap:10px}.royalty-social-link{width:28px;height:28px;border-radius:6px}}
 @media(prefers-reduced-motion:reduce){.royalty-social-link{transition:none}}
+
+
+/* Social strip visibility pass — approved tile sizes, preserving artwork and destinations. */
+.social-strip{padding:17px 8px 19px}
+.royalty-social{gap:14px}
+.royalty-social-link{width:48px;height:48px;border-radius:13px}
+.royalty-social-link svg{width:70%;height:70%}
+@media(max-width:850px){
+  .social-strip{padding:14px 7px 16px}
+  .royalty-social{gap:13px}
+  .royalty-social-link{width:44px;height:44px;border-radius:11px}
+}
+@media(max-width:560px){
+  .social-strip{padding:12px 5px 14px}
+  .royalty-social{gap:11px}
+  .royalty-social-link{width:40px;height:40px;border-radius:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .royalty-social-link{transition:none}
+}
