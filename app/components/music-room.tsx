@@ -11,6 +11,7 @@ function numberLabel(value: string | null) {
 export default function MusicRoom() {
   const [videos, setVideos] = useState<MusicVideo[]>([]);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [autoplaySelected, setAutoplaySelected] = useState(false);
   const [comments, setComments] = useState<MusicComment[]>([]);
   const [expandedComments, setExpandedComments] = useState(false);
   const [loadingVideos, setLoadingVideos] = useState(true);
@@ -44,7 +45,7 @@ export default function MusicRoom() {
   }, [loadComments]);
 
 
-  const selectVideo = (index: number) => { if (index >= 0 && index < videos.length) { setActiveIndex(index); setCommentMessage(""); void loadComments(videos[index].id); } };
+  const selectVideo = (index: number) => { if (index >= 0 && index < videos.length) { setActiveIndex(index); setAutoplaySelected(true); setCommentMessage(""); void loadComments(videos[index].id); } };
   const previousVideo = () => selectVideo(activeIndex > 0 ? activeIndex - 1 : videos.length - 1);
   const nextVideo = () => selectVideo(activeIndex < videos.length - 1 ? activeIndex + 1 : 0);
   const visibleComments = useMemo(() => expandedComments ? comments : comments.slice(0, 4), [comments, expandedComments]);
@@ -77,7 +78,7 @@ export default function MusicRoom() {
     <div className="music-room-layout">
       <div className="music-feature-column">
         <div className="music-player-frame">
-          {activeVideo ? <iframe key={activeVideo.id} src={"https://www.youtube-nocookie.com/embed/" + activeVideo.id + "?controls=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1"} title={activeVideo.title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen /> : <div className="music-player-empty">{loadingVideos ? "Loading the channel playlist…" : videoError || "No videos are available right now."}</div>}
+          {activeVideo ? <iframe key={activeVideo.id} src={"https://www.youtube-nocookie.com/embed/" + activeVideo.id + "?controls=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1&autoplay=${autoplaySelected ? "1" : "0"}"} title={activeVideo.title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen /> : <div className="music-player-empty">{loadingVideos ? "Loading the channel playlist…" : videoError || "No videos are available right now."}</div>}
         </div>
         {activeVideo && <>
           <div className="music-now-playing"><div className="music-now-copy"><span>NOW PLAYING</span><h3>{activeVideo.title}</h3></div><a href={"https://www.youtube.com/watch?v=" + activeVideo.id} target="_blank" rel="noreferrer" className="music-youtube-button">GO TO YOUTUBE <span aria-hidden="true">↗</span></a></div>
