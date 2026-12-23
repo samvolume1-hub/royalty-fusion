@@ -645,3 +645,11 @@ html,body{background:#fff8ed;color:#2b1b10}
 @media(max-width:650px){.fusion-music-room{margin-bottom:28px;padding:14px;border-radius:8px}.music-room-heading{flex-direction:column;align-items:stretch;gap:12px}.music-room-heading h2{font-size:30px}.music-channel-link{align-self:flex-start;min-height:34px}.music-room-layout{grid-template-columns:minmax(0,1fr)}.music-playlist{min-height:300px;max-height:420px}.music-playlist-item{grid-template-columns:112px minmax(0,1fr);padding:9px 10px}.music-now-playing{align-items:start}.music-youtube-button{min-height:31px;padding:0 9px;font-size:7px}.music-stats strong{font-size:15px}.music-moderation-shell{padding:0 17px 40px}.music-moderation-shell>section{margin:35px auto}}
 @media(max-width:380px){.music-playlist-item{grid-template-columns:92px minmax(0,1fr)}.music-now-playing{flex-direction:column}.music-youtube-button{align-self:flex-start}.music-stats{padding:9px}.music-stats>div+div{padding-left:8px}}
 @media(prefers-reduced-motion:reduce){.fusion-music-room *{scroll-behavior:auto!important;transition:none!important}}
+
+.fusion-comments-dropdown{margin-top:10px;border-top:1px solid rgba(226,179,111,.12)}
+.fusion-comments-dropdown summary{width:max-content;max-width:100%;padding:11px 0;color:#e9c58f;font-size:8px;font-weight:800;letter-spacing:.12em;cursor:pointer;list-style:none}
+.fusion-comments-dropdown summary::-webkit-details-marker{display:none}
+.fusion-comments-dropdown summary::after{content:"⌄";display:inline-block;margin-left:9px;font-size:13px;transition:transform .18s ease}
+.fusion-comments-dropdown[open] summary::after{transform:rotate(180deg)}
+.fusion-comments-dropdown[open] .fusion-comment-list{padding-bottom:5px}
+@media(prefers-reduced-motion:reduce){.fusion-comments-dropdown summary::after{transition:none}}
