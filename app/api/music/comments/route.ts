@@ -21,19 +21,19 @@ export async function GET(request: NextRequest) {
   try {
     const sql = getSql();
     if (queue) {
-      const rows = await sql\`
+      const rows = await sql`
         SELECT id, video_id, display_name, body, moderation_category, created_at
         FROM fusion_music_comments WHERE status = 'pending' ORDER BY created_at ASC LIMIT 100
-      \`;
+      `;
       return NextResponse.json({ comments: rows });
     }
     if (!/^[a-zA-Z0-9_-]{6,32}$/.test(videoId)) return NextResponse.json({ comments: [] });
-    const rows = await sql\`
+    const rows = await sql`
       SELECT id, display_name, body, created_at
       FROM fusion_music_comments
-      WHERE status = 'approved' AND video_id = \${videoId}
+      WHERE status = 'approved' AND video_id = ${videoId}
       ORDER BY created_at DESC LIMIT 100
-    \`;
+    `;
     return NextResponse.json({ comments: rows });
   } catch (error) {
     console.error("Unable to load Fusion music comments:", error);
@@ -53,21 +53,21 @@ export async function POST(request: NextRequest) {
   if (moderation.action === "BLOCK") return NextResponse.json({ error: moderation.message, status: "blocked" }, { status: 422 });
   try {
     const sql = getSql();
-    const rate = await sql\`
+    const rate = await sql`
       INSERT INTO fusion_music_rate_limits (visitor_hash, window_started, submission_count, updated_at)
-      VALUES (\${visitorHash(request)}, now(), 1, now())
+      VALUES (${visitorHash(request)}, now(), 1, now())
       ON CONFLICT (visitor_hash) DO UPDATE SET
         window_started = CASE WHEN fusion_music_rate_limits.window_started < now() - interval '10 minutes' THEN now() ELSE fusion_music_rate_limits.window_started END,
         submission_count = CASE WHEN fusion_music_rate_limits.window_started < now() - interval '10 minutes' THEN 1 ELSE fusion_music_rate_limits.submission_count + 1 END,
         updated_at = now()
       RETURNING submission_count
-    \`;
+    `;
     if (Number(rate[0]?.submission_count ?? 0) > 5) return NextResponse.json({ error: "You have posted several comments recently. Please wait a few minutes and try again." }, { status: 429 });
     const status = moderation.action === "REVIEW" ? "pending" : "approved";
-    await sql\`
+    await sql`
       INSERT INTO fusion_music_comments (video_id, display_name, body, status, moderation_category)
-      VALUES (\${videoId}, \${displayName}, \${comment}, \${status}, \${moderation.category})
-    \`;
+      VALUES (${videoId}, ${displayName}, ${comment}, ${status}, ${moderation.category})
+    `;
     return NextResponse.json({
       status: moderation.action === "REVIEW" ? "pending" : "approved",
       message: moderation.action === "REVIEW" ? "Your comment has been held for a moderator to review. It is not visible publicly." : "Your comment has been published."
