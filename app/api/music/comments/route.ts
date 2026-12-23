@@ -49,8 +49,7 @@ export async function POST(request: NextRequest) {
   const videoId = cleanText(body.video_id, 32);
   if (!displayName || !comment || !/^[a-zA-Z0-9_-]{6,32}$/.test(videoId)) return NextResponse.json({ error: "Add your display name and a comment for the selected video." }, { status: 400 });
   if (comment.length < 2) return NextResponse.json({ error: "Please write a little more before posting." }, { status: 400 });
-  const moderation = moderateMusicComment(comment);
-  if (moderation.action === "BLOCK") return NextResponse.json({ error: moderation.message, status: "blocked" }, { status: 422 });
+  const moderation = moderateMusicComment(displayName + " " + comment);
   try {
     const sql = getSql();
     const rate = await sql`
@@ -63,6 +62,7 @@ export async function POST(request: NextRequest) {
       RETURNING submission_count
     `;
     if (Number(rate[0]?.submission_count ?? 0) > 5) return NextResponse.json({ error: "You have posted several comments recently. Please wait a few minutes and try again." }, { status: 429 });
+    if (moderation.action === "BLOCK") return NextResponse.json({ error: moderation.message, status: "blocked" }, { status: 422 });
     const status = moderation.action === "REVIEW" ? "pending" : "approved";
     await sql`
       INSERT INTO fusion_music_comments (video_id, display_name, body, status, moderation_category)
