@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 type PendingComment = { id: string; video_id: string; display_name: string; body: string; moderation_category: string | null; created_at: string };
 export default function MusicModerationQueue() {
   const [comments, setComments] = useState<PendingComment[]>([]);
