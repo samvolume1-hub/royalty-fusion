@@ -30,7 +30,7 @@ export function moderateMusicComment(input: string): ModerationResult {
   const localCandidate = PROVISIONAL_LOCAL_TERMS.some((term) => { const candidate = compact(normalize(term)); return candidate.length > 2 && flattened.includes(candidate); });
   if (localCandidate) return { action: "REVIEW", category: "multilingual_candidate_unverified", message: "This comment needs a language-aware review before it can appear." };
   const reviewPhrase = REVIEW_PHRASES.find((item) => { const candidate = compact(normalize(item)); return candidate.length > 3 && flattened.includes(candidate); });
-  if (reviewPhrase || /https?:\\/\\/|www\\./i.test(input)) return { action: "REVIEW", category: "suspicious_solicitation_or_link", message: "This comment is being held for a safety check before it can appear." };
+  if (reviewPhrase || /https?:\/\/|www\./i.test(input)) return { action: "REVIEW", category: "suspicious_solicitation_or_link", message: "This comment is being held for a safety check before it can appear." };
   const phrase = BLOCK_PHRASES.find((item) => { const candidate = compact(normalize(item)); return candidate.length > 3 && flattened.includes(candidate); });
   const tokenMatch = normalized.split(" ").some((token) => BLOCK_TERMS.has(token) || BLOCK_TERMS.has(token.replace(/(.)\1+/g, "$1"))) || BLOCK_TERMS.has(flattened.replace(/(.)\1+/g, "$1"));
   if (phrase || tokenMatch) {
