@@ -7,10 +7,10 @@ export async function GET() {
   if (!(await isFusionAdmin())) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   try {
     const sql = getSql();
-    const comments = await sql\`
+    const comments = await sql`
       SELECT id, video_id, display_name, body, moderation_category, created_at
       FROM fusion_music_comments WHERE status = 'pending' ORDER BY created_at ASC LIMIT 100
-    \`;
+    `;
     return NextResponse.json({ comments });
   } catch (error) {
     console.error("Unable to load moderation queue:", error);
@@ -29,11 +29,11 @@ export async function PATCH(request: NextRequest) {
     const { data: session } = await getAuth().getSession();
     const moderator = session?.user?.email?.toLowerCase() ?? "authorised-admin";
     const sql = getSql();
-    const rows = await sql\`
+    const rows = await sql`
       UPDATE fusion_music_comments
-      SET status = \${decision === "approve" ? "approved" : "rejected"}, reviewed_at = now(), reviewed_by = \${moderator}
-      WHERE id = \${id} AND status = 'pending' RETURNING id
-    \`;
+      SET status = ${decision === "approve" ? "approved" : "rejected"}, reviewed_at = now(), reviewed_by = ${moderator}
+      WHERE id = ${id} AND status = 'pending' RETURNING id
+    `;
     if (!rows.length) return NextResponse.json({ error: "This comment is no longer awaiting review." }, { status: 404 });
     return NextResponse.json({ success: true });
   } catch (error) {
