@@ -4,6 +4,7 @@ import { defaultProjects, type PortfolioProject } from "@/lib/default-projects";
 import PlatformCarousel from "@/app/components/platform-carousel";
 import ProjectCard from "@/app/components/project-card";
 import SocialLinks from "@/app/components/social-links";
+import MusicRoom from "@/app/components/music-room";
 import ShareButton from "@/app/components/share-button";
 import FusionMark from "@/app/components/fusion-mark";
 import { getCardTheme } from "@/lib/card-themes";
@@ -65,6 +66,7 @@ export default async function Home() {
         <a className="launch-link" href={project.url} target="_blank" rel="noreferrer">{launchLabel(project.slug)} <span aria-hidden="true">↗</span></a>
       </ProjectCard>)}</div>}
     </section>
+    <MusicRoom />
     <section className="social-strip" aria-label="Connect with Royalty">
       <SocialLinks />
     </section>

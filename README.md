@@ -39,3 +39,9 @@ The preview is a Render Node web service connected to `feature/royalty-fusion-fo
 
 ## Portfolio media storage
 Platform logos and carousel images are stored in the dedicated Neon Object Storage bucket `royalty-fusion-media` (public-read for visitor display). The Render preview requires these environment variables: `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_ENDPOINT_URL_S3`, `AWS_REGION`, and `FUSION_MEDIA_BUCKET`. Use a Neon branch-scoped credential with `storage:write` scope for the server-side upload signer. Never commit the credential values. The admin workspace optimizes uploads to WebP, limits each image to 1 MB, and supports up to eight carousel images per platform.
+
+
+## Fusion Music Room
+The Music Room reads the SamShane Music World public channel feed and embeds playback on the Fusion homepage. YouTube's embedded player supplies its native playback controls; the adjacent queue and previous/next buttons select from the channel feed. Public view and like counts require `YOUTUBE_DATA_API_KEY`. YouTube Studio impressions are not public and require a separately authorised YouTube Analytics connection; they are never fabricated.
+
+Apply `db/migrations/004_music_room.sql` to the dedicated Fusion Neon database before enabling public comments. Fusion-native comments are checked server-side before insertion: clear matches are rejected without being stored, uncertain/local-language candidates are held, and only approved comments are returned publicly. The private moderation queue is at `/admin/music-moderation`. The initial deterministic dictionary is an English starter set plus provisional local-language candidates; it is not a complete implementation of the full Tizibane multilingual safety policy. Native-speaker validation and expanded safety coverage remain required before claiming complete coverage.
