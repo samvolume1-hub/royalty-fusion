@@ -5,16 +5,7 @@ export default function MusicModerationQueue() {
   const [comments, setComments] = useState<PendingComment[]>([]);
   const [message, setMessage] = useState("Loading held comments…");
   const [busyId, setBusyId] = useState("");
-  const refresh = async () => {
-    try {
-      const response = await fetch("/api/admin/music-comments", { cache: "no-store" });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error ?? "Unable to load queue.");
-      setComments(data.comments ?? []);
-      setMessage(data.comments?.length ? "" : "There are no comments waiting for review.");
-    } catch (error) { setMessage(error instanceof Error ? error.message : "Unable to load queue."); }
-  };
-  useEffect(() => { void refresh(); }, []);
+
   const decide = async (id: string, decision: "approve" | "reject") => {
     setBusyId(id);
     try {
