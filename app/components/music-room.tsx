@@ -1,5 +1,5 @@
 "use client";
-import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
+import { FormEvent, useCallback, useEffect, useState } from "react";
 type MusicVideo = { id: string; title: string; publishedAt: string; thumbnail: string; views: string | null; likes: string | null };
 type MusicComment = { id: string; display_name: string; body: string; created_at: string };
 const CHANNEL_URL = "https://www.youtube.com/channel/UCPEvrdm58UvdWrkwBdgvqEQ";
@@ -13,7 +13,6 @@ export default function MusicRoom() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [autoplaySelected, setAutoplaySelected] = useState(false);
   const [comments, setComments] = useState<MusicComment[]>([]);
-  const [expandedComments, setExpandedComments] = useState(false);
   const [loadingVideos, setLoadingVideos] = useState(true);
   const [loadingComments, setLoadingComments] = useState(false);
   const [videoError, setVideoError] = useState("");
@@ -24,7 +23,7 @@ export default function MusicRoom() {
   const activeVideo = videos[activeIndex] ?? null;
 
   const loadComments = useCallback(async (videoId: string) => {
-    setLoadingComments(true); setExpandedComments(false);
+    setLoadingComments(true);
     try {
       const response = await fetch("/api/music/comments?video_id=" + encodeURIComponent(videoId), { cache: "no-store" });
       const data = await response.json();
@@ -48,7 +47,6 @@ export default function MusicRoom() {
   const selectVideo = (index: number) => { if (index >= 0 && index < videos.length) { setActiveIndex(index); setAutoplaySelected(true); setCommentMessage(""); void loadComments(videos[index].id); } };
   const previousVideo = () => selectVideo(activeIndex > 0 ? activeIndex - 1 : videos.length - 1);
   const nextVideo = () => selectVideo(activeIndex < videos.length - 1 ? activeIndex + 1 : 0);
-  const visibleComments = useMemo(() => expandedComments ? comments : comments.slice(0, 4), [comments, expandedComments]);
 
   async function submitComment(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -95,9 +93,9 @@ export default function MusicRoom() {
             {commentMessage && <p className="fusion-comment-feedback" role="status">{commentMessage}</p>}
           </form>
           <div className="fusion-comment-list">
-            {loadingComments ? <p className="music-empty-note">Loading comments…</p> : visibleComments.length === 0 ? <p className="music-empty-note">Be the first to leave a respectful comment.</p> : visibleComments.map((comment) => <article className="fusion-comment" key={comment.id}><div className="fusion-comment-avatar" aria-hidden="true">{comment.display_name.slice(0, 1).toUpperCase()}</div><div><strong>{comment.display_name}</strong><p>{comment.body}</p><time dateTime={comment.created_at}>{new Date(comment.created_at).toLocaleDateString()}</time></div></article>)}
+            {loadingComments ? <p className="music-empty-note">Loading comments…</p> : comments.length === 0 ? <p className="music-empty-note">Be the first to leave a respectful comment.</p> : comments.slice(0, 4).map((comment) => <article className="fusion-comment" key={comment.id}><div className="fusion-comment-avatar" aria-hidden="true">{comment.display_name.slice(0, 1).toUpperCase()}</div><div><strong>{comment.display_name}</strong><p>{comment.body}</p><time dateTime={comment.created_at}>{new Date(comment.created_at).toLocaleDateString()}</time></div></article>)}
           </div>
-          {comments.length > 4 && <button type="button" className="fusion-comments-more" onClick={() => setExpandedComments((value) => !value)}>{expandedComments ? "SHOW FEWER COMMENTS" : "SHOW ALL " + comments.length + " COMMENTS"}</button>}
+          {comments.length > 4 && <details className="fusion-comments-dropdown"><summary>SHOW THE NEXT {comments.length - 4} COMMENTS</summary><div className="fusion-comment-list">{comments.slice(4).map((comment) => <article className="fusion-comment" key={comment.id}><div className="fusion-comment-avatar" aria-hidden="true">{comment.display_name.slice(0, 1).toUpperCase()}</div><div><strong>{comment.display_name}</strong><p>{comment.body}</p><time dateTime={comment.created_at}>{new Date(comment.created_at).toLocaleDateString()}</time></div></article>)}</div></details>}
         </div>
       </div>
       <aside className="music-playlist" aria-label="SamShane Music World playlist">
