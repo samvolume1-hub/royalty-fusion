@@ -653,3 +653,36 @@ html,body{background:#fff8ed;color:#2b1b10}
 .fusion-comments-dropdown[open] summary::after{transform:rotate(180deg)}
 .fusion-comments-dropdown[open] .fusion-comment-list{padding-bottom:5px}
 @media(prefers-reduced-motion:reduce){.fusion-comments-dropdown summary::after{transition:none}}
+
+
+/* Music Room transport controls — larger, bright-white navigation for instant visibility. */
+.fusion-music-room .music-transport{gap:clamp(16px,2.4vw,30px);padding:10px 0 17px}
+.fusion-music-room .music-transport button{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-width:clamp(132px,16vw,176px);min-height:52px;padding:0 20px;
+  border:1px solid rgba(255,255,255,.9);border-radius:7px;
+  color:#fff!important;background:rgba(255,255,255,.13)!important;
+  box-shadow:0 3px 12px rgba(0,0,0,.22);
+  font-size:13px;font-weight:900;letter-spacing:.1em;
+  text-shadow:0 1px 2px rgba(0,0,0,.45);
+  transition:background .18s ease,transform .18s ease,box-shadow .18s ease;
+}
+.fusion-music-room .music-transport button span{font-size:11px;font-weight:900}
+.fusion-music-room .music-transport button:hover{
+  color:#fff!important;background:rgba(255,255,255,.25)!important;
+  transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.28);
+}
+.fusion-music-room .music-transport button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.fusion-music-room .music-track-position{color:#fff;font-size:13px;font-weight:900}
+@media(max-width:650px){
+  .fusion-music-room .music-transport{gap:10px;padding:11px 0 16px}
+  .fusion-music-room .music-transport button{flex:1;min-width:0;min-height:50px;padding:0 10px;font-size:12px}
+  .fusion-music-room .music-transport button span{font-size:10px}
+  .fusion-music-room .music-track-position{flex:0 0 auto;font-size:12px}
+}
+@media(max-width:380px){
+  .fusion-music-room .music-transport{gap:7px}
+  .fusion-music-room .music-transport button{min-height:48px;padding:0 7px;font-size:11px}
+  .fusion-music-room .music-transport button span{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){.fusion-music-room .music-transport button{transition:none}}
