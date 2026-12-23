@@ -686,3 +686,37 @@ html,body{background:#fff8ed;color:#2b1b10}
   .fusion-music-room .music-transport button span{font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){.fusion-music-room .music-transport button{transition:none}}
+
+
+/* Music Room transport labels and playlist count — boost all three elements equally. */
+.fusion-music-room .music-transport{
+  gap:clamp(18px,2.6vw,32px);
+}
+.fusion-music-room .music-transport button{
+  color:#fff!important;
+  font-size:15px!important;
+  font-weight:900!important;
+  letter-spacing:.12em!important;
+}
+.fusion-music-room .music-transport button span{
+  color:#fff!important;
+  font-size:14px!important;
+  font-weight:900!important;
+}
+.fusion-music-room .music-track-position{
+  color:#fff!important;
+  font-size:16px!important;
+  font-weight:900!important;
+  letter-spacing:.04em;
+  text-shadow:0 1px 3px rgba(0,0,0,.55);
+}
+@media(max-width:650px){
+  .fusion-music-room .music-transport button{font-size:13px!important}
+  .fusion-music-room .music-transport button span{font-size:12px!important}
+  .fusion-music-room .music-track-position{font-size:14px!important}
+}
+@media(max-width:380px){
+  .fusion-music-room .music-transport button{font-size:12px!important}
+  .fusion-music-room .music-transport button span{font-size:11px!important}
+  .fusion-music-room .music-track-position{font-size:13px!important}
+}
