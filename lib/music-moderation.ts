@@ -22,7 +22,7 @@ export function moderateMusicComment(input: string): ModerationResult {
   const localCandidate = PROVISIONAL_LOCAL_TERMS.some((term) => { const candidate = compact(normalize(term)); return candidate.length > 2 && flattened.includes(candidate); });
   if (localCandidate) return { action: "REVIEW", category: "multilingual_candidate_unverified", message: "This comment needs a language-aware review before it can appear." };
   const phrase = BLOCK_PHRASES.find((item) => { const candidate = compact(normalize(item)); return candidate.length > 3 && flattened.includes(candidate); });
-  const tokenMatch = normalized.split(" ").some((token) => BLOCK_TERMS.has(token) || BLOCK_TERMS.has(token.replace(/(.)\\1+/g, "$1"))) || BLOCK_TERMS.has(flattened.replace(/(.)\\1+/g, "$1"));
+  const tokenMatch = normalized.split(" ").some((token) => BLOCK_TERMS.has(token) || BLOCK_TERMS.has(token.replace(/(.)\1+/g, "$1"))) || BLOCK_TERMS.has(flattened.replace(/(.)\1+/g, "$1"));
   if (phrase || tokenMatch) {
     if (quotedOrReport) return { action: "REVIEW", category: "quoted_or_reported_abuse", message: "This comment is being held for a moderator to check its context." };
     return { action: "BLOCK", category: phrase ? "abuse_or_safety_violation" : "profanity_or_personal_attack", message: "This comment does not meet the Royalty Fusion respectful-community policy. Please edit it and try again." };
