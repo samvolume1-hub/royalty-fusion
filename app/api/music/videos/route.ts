@@ -6,7 +6,7 @@ function decodeXml(value: string) {
   return value.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
 }
 function tag(entry: string, name: string) {
-  const match = entry.match(new RegExp("<" + name + "(?:\\s[^>]*)?>([\s\S]*?)<\\/" + name + ">"));
+  const match = entry.match(new RegExp("<" + name + "(?:\\s[^>]*)?>([\\s\\S]*?)<\\/" + name + ">"));
   return match ? decodeXml(match[1].trim()) : "";
 }
 export async function GET() {
