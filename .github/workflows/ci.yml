@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - feature/royalty-fusion-foundation
+      - feature/fusion-music-room
   pull_request:
     branches:
       - main
