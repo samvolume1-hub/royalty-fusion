@@ -78,7 +78,7 @@ export default function MusicRoom() {
     <div className="music-room-layout">
       <div className="music-feature-column">
         <div className="music-player-frame">
-          {activeVideo ? <iframe key={activeVideo.id} src={"https://www.youtube-nocookie.com/embed/" + activeVideo.id + "?controls=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1&autoplay=${autoplaySelected ? "1" : "0"}"} title={activeVideo.title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen /> : <div className="music-player-empty">{loadingVideos ? "Loading the channel playlist…" : videoError || "No videos are available right now."}</div>}
+          {activeVideo ? <iframe key={activeVideo.id} src={"https://www.youtube-nocookie.com/embed/" + activeVideo.id + "?controls=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1&autoplay=" + (autoplaySelected ? "1" : "0")} title={activeVideo.title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen /> : <div className="music-player-empty">{loadingVideos ? "Loading the channel playlist…" : videoError || "No videos are available right now."}</div>}
         </div>
         {activeVideo && <>
           <div className="music-now-playing"><div className="music-now-copy"><span>NOW PLAYING</span><h3>{activeVideo.title}</h3></div><a href={"https://www.youtube.com/watch?v=" + activeVideo.id} target="_blank" rel="noreferrer" className="music-youtube-button">GO TO YOUTUBE <span aria-hidden="true">↗</span></a></div>
