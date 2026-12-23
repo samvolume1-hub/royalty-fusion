@@ -22,16 +22,6 @@ export default function MusicRoom() {
   const [submitting, setSubmitting] = useState(false);
   const activeVideo = videos[activeIndex] ?? null;
 
-  useEffect(() => {
-    let live = true;
-    fetch("/api/music/videos", { cache: "no-store" })
-      .then(async (response) => { if (!response.ok) throw new Error("The music playlist is temporarily unavailable."); return response.json(); })
-      .then((data: { videos?: MusicVideo[] }) => { if (live) setVideos(data.videos ?? []); })
-      .catch((error: unknown) => { if (live) setVideoError(error instanceof Error ? error.message : "Unable to load the playlist."); })
-      .finally(() => { if (live) setLoadingVideos(false); });
-    return () => { live = false; };
-  }, []);
-
   const loadComments = useCallback(async (videoId: string) => {
     setLoadingComments(true); setExpandedComments(false);
     try {
@@ -42,8 +32,19 @@ export default function MusicRoom() {
     } catch { setComments([]); }
     finally { setLoadingComments(false); }
   }, []);
-  useEffect(() => { if (activeVideo) void loadComments(activeVideo.id); }, [activeVideo, loadComments]);
-  const selectVideo = (index: number) => { if (index >= 0 && index < videos.length) { setActiveIndex(index); setCommentMessage(""); } };
+
+  useEffect(() => {
+    let live = true;
+    fetch("/api/music/videos", { cache: "no-store" })
+      .then(async (response) => { if (!response.ok) throw new Error("The music playlist is temporarily unavailable."); return response.json(); })
+      .then((data: { videos?: MusicVideo[] }) => { if (live) { const loaded = data.videos ?? []; setVideos(loaded); if (loaded[0]) void loadComments(loaded[0].id); } })
+      .catch((error: unknown) => { if (live) setVideoError(error instanceof Error ? error.message : "Unable to load the playlist."); })
+      .finally(() => { if (live) setLoadingVideos(false); });
+    return () => { live = false; };
+  }, [loadComments]);
+
+
+  const selectVideo = (index: number) => { if (index >= 0 && index < videos.length) { setActiveIndex(index); setCommentMessage(""); void loadComments(videos[index].id); } };
   const previousVideo = () => selectVideo(activeIndex > 0 ? activeIndex - 1 : videos.length - 1);
   const nextVideo = () => selectVideo(activeIndex < videos.length - 1 ? activeIndex + 1 : 0);
   const visibleComments = useMemo(() => expandedComments ? comments : comments.slice(0, 4), [comments, expandedComments]);
