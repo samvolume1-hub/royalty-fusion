@@ -1,3 +1,4 @@
+import { moderateComment as moderateTizibaneBaseline } from "@/moderation/baselines/tizibane-comment-moderation.v1";
 export type ModerationResult = { action: "ALLOW" | "BLOCK" | "REVIEW"; category: string | null; message: string };
 function normalize(value: string) {
   return value.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[\u200B-\u200D\uFEFF]/g, "").toLowerCase()
@@ -26,9 +27,19 @@ export function moderateMusicComment(input: string): ModerationResult {
   const normalized = normalize(input);
   const flattened = compact(normalized);
   if (!normalized) return { action: "BLOCK", category: "empty_content", message: "Please enter a comment." };
-  const quotedOrReport = /\b(report|reporting|someone called me|i was called|what does .* mean|meaning of|quoted|dictionary)\b/.test(normalized);
+  const quotedOrReport = /\b(report|reporting|someone called me|i was called|someone sent me|i received|report this|what does .* mean|meaning of|quoted|dictionary)\b/.test(normalized);
+  const educationalContext = /\b(health|medical|education|educational|consent|safety|abuse|prevention|clinic|doctor|counseling|counselling|research|history|awareness|policy|guidelines)\b/.test(normalized);
   const localCandidate = PROVISIONAL_LOCAL_TERMS.some((term) => { const candidate = compact(normalize(term)); return candidate.length > 2 && flattened.includes(candidate); });
   if (localCandidate) return { action: "REVIEW", category: "multilingual_candidate_unverified", message: "This comment needs a language-aware review before it can appear." };
+  const baseline = moderateTizibaneBaseline(input);
+  if (!baseline.allowed) {
+    const riskCategories = ["scams", "phishing", "spam", "illegal_trade", "contact_spam", "threats", "self_harm", "child_safety"];
+    if (riskCategories.includes(baseline.category) || quotedOrReport || educationalContext) {
+      const category = baseline.category === "threats" ? "urgent_threat_review" : baseline.category === "child_safety" ? "child_safety_concern" : "baseline_" + baseline.category;
+      return { action: "REVIEW", category, message: "This comment is being held for an authorised safety review. It is not visible publicly." };
+    }
+    return { action: "BLOCK", category: "baseline_" + baseline.category, message: "This comment does not meet the Royalty Fusion respectful-community policy. Please edit it and try again." };
+  }
   const reviewPhrase = REVIEW_PHRASES.find((item) => { const candidate = compact(normalize(item)); return candidate.length > 3 && flattened.includes(candidate); });
   if (reviewPhrase || /https?:\/\/|www\./i.test(input)) return { action: "REVIEW", category: "suspicious_solicitation_or_link", message: "This comment is being held for a safety check before it can appear." };
   const phrase = BLOCK_PHRASES.find((item) => { const candidate = compact(normalize(item)); return candidate.length > 3 && flattened.includes(candidate); });
