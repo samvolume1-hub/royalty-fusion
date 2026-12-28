@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getSql } from "@/lib/db";
 import { isFusionAdmin } from "@/lib/admin";
 import { getAuth } from "@/lib/auth/server";
+import { hasTrustedOrigin } from "@/lib/security";
 export const dynamic = "force-dynamic";
 export async function GET() {
   if (!(await isFusionAdmin())) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
@@ -18,6 +19,7 @@ export async function GET() {
   }
 }
 export async function PATCH(request: NextRequest) {
+  if (!hasTrustedOrigin(request.headers.get("origin"), request.url)) return NextResponse.json({ error: "Forbidden" }, { status: 403, headers: { "Cache-Control": "no-store" } });
   if (!(await isFusionAdmin())) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   let body: { id?: string; decision?: string };
   try { body = await request.json() as { id?: string; decision?: string }; }
