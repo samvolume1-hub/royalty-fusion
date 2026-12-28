@@ -4,6 +4,7 @@ This document separates application protections implemented in this branch from 
 
 ## Implemented in the application
 
+- A database-independent `/api/health` endpoint is available for hosting health checks and external uptime monitors.
 - Baseline browser security headers are applied to all application routes. Content Security Policy is initially report-only to avoid breaking existing YouTube embeds, remote artwork, or authentication flows.
 - Mutating administrator API routes require an exact same-origin HTTPS Origin header before session authorization is evaluated.
 - Existing administrator email allowlisting and session checks remain in place.
@@ -35,7 +36,8 @@ The current public address is a Render onrender.com subdomain. Cloudflare cannot
 4. Enable managed WAF rules and DDoS protections.
 5. Add rate limits for /api/admin/* and authentication endpoints; tune thresholds against legitimate traffic.
 6. Do not cache HTML, authentication responses, or /api/*; cache only immutable static assets.
-7. Test the custom domain and all app launches before making it the public address.
+7. After the health route is deployed, set the Render service health check path to `/api/health` and configure an independent uptime monitor against that URL.
+8. Test the custom domain and all app launches before making it the public address.
 
 Do not guess DNS targets or attempt to proxy the current Render subdomain.
 
