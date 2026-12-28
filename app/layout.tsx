@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_ZM",
-    url: siteUrl,
+    url: `${siteUrl}/?share=20261228`,
     siteName: "Royalty Fusion",
     title: siteTitle,
     description: siteDescription,
