@@ -36,9 +36,9 @@ jobs:
           stamp="$(date -u +%Y-%m-%dT%H-%M-%SZ)"
           file="royalty-fusion-${stamp}.dump"
           docker run --rm -e DATABASE_URL="$BACKUP_DATABASE_URL" -v "$PWD/backups:/backups" postgres:17 pg_dump "$BACKUP_DATABASE_URL" --format=custom --no-owner --no-acl --file="/backups/$file"
-          openssl enc -aes-256-cbc -salt -pbkdf2 -in "backups/$file" -out "backups/$file.enc" -pass env:BACKUP_ENCRYPTION_KEY
+          gpg --batch --yes --pinentry-mode loopback --symmetric --cipher-algo AES256 --passphrase "$BACKUP_ENCRYPTION_KEY" --output "backups/$file.enc" "backups/$file"
           rm "backups/$file"
-          openssl enc -d -aes-256-cbc -pbkdf2 -in "backups/$file.enc" -out "backups/verify.dump" -pass env:BACKUP_ENCRYPTION_KEY
+          gpg --batch --yes --pinentry-mode loopback --passphrase "$BACKUP_ENCRYPTION_KEY" --output "backups/verify.dump" --decrypt "backups/$file.enc"
           docker run --rm -v "$PWD/backups:/backups" postgres:17 pg_restore --list "/backups/verify.dump" > /dev/null
           rm "backups/verify.dump"
           echo "Encrypted database backup created and integrity-checked."
