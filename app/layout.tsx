@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://royalty-fusion-main-preview.onrender.com";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://royalty-fusion-preview.onrender.com";
 const siteTitle = "Royalty Fusion | One Royalty. Four Powerful Platforms.";
 const siteDescription = "One home for four independent platforms: Royalty Music Hub, Tizibane Social Media App, VisitMe App and Tizibane Business World.";
 
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_ZM",
-    url: "/",
+    url: siteUrl,
     siteName: "Royalty Fusion",
     title: siteTitle,
     description: siteDescription,
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteTitle,
     description: siteDescription,
-    images: ["/opengraph-image"]
+    images: [{ url: "/opengraph-image", alt: "Royalty Fusion — The Royal Portfolio" }]
   },
   robots: { index: true, follow: true }
 };
