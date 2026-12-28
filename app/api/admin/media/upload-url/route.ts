@@ -3,10 +3,12 @@ import { S3Client, PutObjectCommand } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import { isFusionAdmin } from "@/lib/admin";
 import { getSql } from "@/lib/db";
+import { hasTrustedOrigin } from "@/lib/security";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(request: NextRequest) {
+  if (!hasTrustedOrigin(request.headers.get("origin"), request.url)) return NextResponse.json({ error: "Forbidden" }, { status: 403, headers: { "Cache-Control": "no-store" } });
   if (!(await isFusionAdmin())) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const body = await request.json();
   const projectId = String(body.projectId ?? "").trim();
