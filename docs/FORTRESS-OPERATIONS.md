@@ -19,10 +19,11 @@ The repository currently has no GitHub rulesets. The connected integration canno
 1. Create an active ruleset targeting main.
 2. Require a pull request before merging.
 3. Require the CI build and CodeQL checks to pass.
-4. Require a CODEOWNERS review and dismiss stale approvals after new commits.
+4. Dismiss stale approvals after new commits. Require a CODEOWNERS review only after a second trusted reviewer is added; a sole repository owner cannot approve their own pull request.
 5. Block force pushes and branch deletion.
-6. Avoid broad bypass actors; reserve administrator bypass for emergencies.
-7. Keep production deployment tied to main. Never deploy a feature branch to the live Render service.
+6. Enable secret scanning and push protection where available; require multi-factor authentication on GitHub, Render, Neon, and the administrator email account.
+7. Avoid broad bypass actors; reserve administrator bypass for emergencies.
+8. Keep production deployment tied to main. Never deploy a feature branch to the live Render service.
 
 CODEOWNERS is present but is not enforced until the ruleset is active.
 
