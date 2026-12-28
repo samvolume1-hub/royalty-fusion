@@ -54,7 +54,7 @@ The workflow .github/workflows/backup.yml runs daily and can also be started man
 - FUSION_BACKUP_DATABASE_URL — a database connection string with read-only export permission.
 - FUSION_BACKUP_ENCRYPTION_KEY — a long, randomly generated encryption passphrase stored separately from downloaded backups.
 
-When both secrets are present, the workflow creates a PostgreSQL custom-format dump, encrypts it with AES-256-CBC and PBKDF2, verifies that the encrypted file can be decrypted and listed, then stores it as a private Actions artifact for 30 days. If either secret is absent, the workflow skips the backup safely.
+When both secrets are present, the workflow creates a PostgreSQL custom-format dump, encrypts it with GPG symmetric AES-256 encryption with integrity protection, verifies that the encrypted file can be decrypted and listed, then stores it as a private Actions artifact for 30 days. If either secret is absent, the workflow skips the backup safely.
 
 The existing /api/admin/backup endpoint exports portfolio configuration only; it is not a full database backup. Media objects also need a separate copy in a different private bucket or storage account. Do not treat the media bucket as its own backup.
 
