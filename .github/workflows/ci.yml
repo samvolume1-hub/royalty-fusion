@@ -1,24 +1,15 @@
 name: Royalty Fusion CI
-
 on:
   push:
-    branches:
-      - main
-      - feature/royalty-fusion-foundation
-      - feature/fusion-music-room
-      - feature/fusion-reliability-engineering
+    branches: [main]
   pull_request:
-    branches:
-      - main
+    branches: [main]
   workflow_dispatch:
-
 permissions:
   contents: read
-
 concurrency:
   group: fusion-ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
-
 jobs:
   build:
     runs-on: ubuntu-latest
