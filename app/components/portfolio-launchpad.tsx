@@ -46,10 +46,15 @@ export default function PortfolioLaunchpad() {
 
   useEffect(() => {
     let cancelled = false;
-    const cachedProjects = readCache<PortfolioProject[]>(PROJECTS_CACHE_KEY, defaultProjects);
-    if (Array.isArray(cachedProjects) && cachedProjects.length > 0) setProjects(cachedProjects);
-    const cachedLayout = readCache<PortfolioLayout>(LAYOUT_CACHE_KEY, "grid");
-    if (cachedLayout === "grid" || cachedLayout === "list" || cachedLayout === "compact") setLayout(cachedLayout);
+    // Read browser storage asynchronously so React does not cascade state updates
+    // synchronously from the effect body; the SSR-safe defaults render immediately.
+    void Promise.resolve().then(() => {
+      if (cancelled) return;
+      const cachedProjects = readCache<PortfolioProject[]>(PROJECTS_CACHE_KEY, defaultProjects);
+      if (Array.isArray(cachedProjects) && cachedProjects.length > 0) setProjects(cachedProjects);
+      const cachedLayout = readCache<PortfolioLayout>(LAYOUT_CACHE_KEY, "grid");
+      if (cachedLayout === "grid" || cachedLayout === "list" || cachedLayout === "compact") setLayout(cachedLayout);
+    });
 
     async function refreshProjects() {
       let lastError: unknown;
