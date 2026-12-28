@@ -1,0 +1,52 @@
+name: Royalty Fusion Encrypted Database Backup
+on:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: fusion-database-backup
+  cancel-in-progress: false
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check backup configuration
+        id: config
+        env:
+          BACKUP_DATABASE_URL: ${{ secrets.FUSION_BACKUP_DATABASE_URL }}
+          BACKUP_ENCRYPTION_KEY: ${{ secrets.FUSION_BACKUP_ENCRYPTION_KEY }}
+        run: |
+          if [ -z "$BACKUP_DATABASE_URL" ] || [ -z "$BACKUP_ENCRYPTION_KEY" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Encrypted backup skipped. Configure FUSION_BACKUP_DATABASE_URL and FUSION_BACKUP_ENCRYPTION_KEY in repository Actions secrets."
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Create and encrypt PostgreSQL backup
+        if: steps.config.outputs.configured == 'true'
+        env:
+          BACKUP_DATABASE_URL: ${{ secrets.FUSION_BACKUP_DATABASE_URL }}
+          BACKUP_ENCRYPTION_KEY: ${{ secrets.FUSION_BACKUP_ENCRYPTION_KEY }}
+        run: |
+          set -euo pipefail
+          mkdir -p backups
+          stamp="$(date -u +%Y-%m-%dT%H-%M-%SZ)"
+          file="royalty-fusion-${stamp}.dump"
+          docker run --rm -e DATABASE_URL="$BACKUP_DATABASE_URL" -v "$PWD/backups:/backups" postgres:17 pg_dump "$BACKUP_DATABASE_URL" --format=custom --no-owner --no-acl --file="/backups/$file"
+          printf '%s' "$BACKUP_ENCRYPTION_KEY" | gpg --batch --yes --pinentry-mode loopback --passphrase-fd 0 --symmetric --cipher-algo AES256 --output "backups/$file.enc" "backups/$file"
+          rm "backups/$file"
+          printf '%s' "$BACKUP_ENCRYPTION_KEY" | gpg --batch --yes --pinentry-mode loopback --passphrase-fd 0 --output "backups/verify.dump" --decrypt "backups/$file.enc"
+          docker run --rm -v "$PWD/backups:/backups" postgres:17 pg_restore --list "/backups/verify.dump" > /dev/null
+          rm "backups/verify.dump"
+          echo "Encrypted database backup created and integrity-checked."
+      - name: Store encrypted backup artifact
+        if: steps.config.outputs.configured == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: royalty-fusion-encrypted-db-backup-${{ github.run_id }}
+          path: backups/*.dump.enc
+          if-no-files-found: error
+          retention-days: 30

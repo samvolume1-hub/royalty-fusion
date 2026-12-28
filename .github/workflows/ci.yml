@@ -1,17 +1,19 @@
 name: Royalty Fusion CI
-
 on:
   push:
-    branches:
-      - feature/royalty-fusion-foundation
-      - feature/fusion-music-room
+    branches: [main]
   pull_request:
-    branches:
-      - main
-
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: fusion-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -19,13 +21,11 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install
-      - name: Report dependency advisories
-        run: |
-          npm audit --json > /tmp/fusion-audit.json || true
-          node -e "const a=require('/tmp/fusion-audit.json'); for (const [name, v] of Object.entries(a.vulnerabilities || {})) console.log(JSON.stringify({name, severity:v.severity, direct:v.isDirect, range:v.range, fixAvailable:v.fixAvailable, via:v.via.map(x => typeof x === 'string' ? x : {name:x.name,title:x.title,range:x.range})}));"
+      - name: Enforce dependency security threshold
+        run: npm audit --audit-level=high
       - name: Check code quality and unused code
         run: npm run lint
-      - name: Verify moderation dictionary baseline
+      - name: Verify moderation and security baselines
         run: npm test
       - name: Verify production build
         run: npm run build

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSql } from "@/lib/db";
 import { isFusionAdmin } from "@/lib/admin";
+import { hasTrustedOrigin } from "@/lib/security";
 
 export const dynamic = "force-dynamic";
 const allowedLayouts = ["grid", "list", "compact"] as const;
@@ -19,6 +20,7 @@ export async function GET() {
 }
 
 export async function PATCH(request: NextRequest) {
+  if (!hasTrustedOrigin(request.headers.get("origin"), request.url)) return NextResponse.json({ error: "Forbidden" }, { status: 403, headers: { "Cache-Control": "no-store" } });
   if (!(await isFusionAdmin())) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const body = await request.json();
   const layout = String(body.layout ?? "") as PortfolioLayout;
