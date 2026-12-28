@@ -4,7 +4,7 @@ import { useState } from "react";
 
 const title = "Royalty Fusion — The Royal Portfolio";
 const message = "Explore Royalty Fusion: one home for four powerful platforms.";
-const shareUrl = "https://royalty-fusion-preview.onrender.com/";
+const shareUrl = "https://royalty-fusion-preview.onrender.com/?share=20261228";
 
 const destinations = [
   { label: "WhatsApp", mark: "wa", glyph: "◔", href: (url: string, text: string) => `https://wa.me/?text=${text}%20${url}` },
