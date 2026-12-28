@@ -4,6 +4,7 @@ import { useState } from "react";
 
 const title = "Royalty Fusion — The Royal Portfolio";
 const message = "Explore Royalty Fusion: one home for four powerful platforms.";
+const shareUrl = "https://royalty-fusion-preview.onrender.com/";
 
 const destinations = [
   { label: "WhatsApp", mark: "wa", glyph: "◔", href: (url: string, text: string) => `https://wa.me/?text=${text}%20${url}` },
@@ -17,13 +18,12 @@ const destinations = [
 export default function ShareButton() {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
-  const shareUrl = () => window.location.href;
-  const encodedUrl = () => encodeURIComponent(shareUrl());
+  const encodedUrl = () => encodeURIComponent(shareUrl);
   const encodedText = () => encodeURIComponent(message);
 
   async function copyLink() {
     try {
-      await navigator.clipboard.writeText(shareUrl());
+      await navigator.clipboard.writeText(shareUrl);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2400);
     } catch {
@@ -34,7 +34,7 @@ export default function ShareButton() {
   async function useDeviceShare() {
     if (navigator.share) {
       try {
-        await navigator.share({ title, text: message, url: shareUrl() });
+        await navigator.share({ title, text: message, url: shareUrl });
       } catch (error) {
         if (!(error instanceof Error && error.name === "AbortError")) setOpen(true);
       }
